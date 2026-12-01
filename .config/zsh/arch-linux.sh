@@ -69,12 +69,6 @@ EOF
   }
 }
 
-alias i3config="~/bin/text-editor ~/.config/i3/config"
-reset-i3sock() {
-  I3SOCK="/run/user/${UID}/i3/ipc-socket.$(pidof i3)"
-  export I3SOCK
-}
-
 view-systemd-service-logs() {
   service=$(find ~/.config/systemd/user -name '*.service' -print0 |
     xargs -0 -n 1 basename |

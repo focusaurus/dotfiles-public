@@ -407,3 +407,4 @@ aur.archlinux.org/yay
 /.config/OrcaSlicer/system
 /.config/OrcaSlicer/.orcaslicer_machine_id
 /.zcompdump.zwc
+/.config/OrcaSlicer/python/pycache

@@ -1,0 +1,20 @@
+{
+	"from": "User",
+	"inherits": "Snapmaker U1 (0.6 nozzle)",
+	"name": "u1focusaurus",
+	"print_host": "10.9.8.247",
+	"printer_extruder_id": [
+		"1",
+		"2",
+		"3",
+		"4"
+	],
+	"printer_extruder_variant": [
+		"Direct Drive Standard",
+		"Direct Drive Standard",
+		"Direct Drive Standard",
+		"Direct Drive Standard"
+	],
+	"printer_settings_id": "u1focusaurus",
+	"version": "2.4.0.7"
+}

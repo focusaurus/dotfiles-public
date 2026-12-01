@@ -1,6 +1,6 @@
 [Added Associations]
 inode/directory=yazi.desktop;
-x-scheme-handler/slack=slack.desktop;Slack.desktop;
+x-scheme-handler/slack=Slack.desktop;
 model/stl=io.github.Snapmaker.Snapmaker_Orca.desktop;
 
 [Default Applications]
