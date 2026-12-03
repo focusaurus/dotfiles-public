@@ -1,4 +1,14 @@
 #!/bin/bash
+# Fuzzy-pick a window with wofi and focus it. Works under niri and Umbriel.
+if [ -n "${UMBRIEL_SOCKET:-}" ]; then
+    selected=$(umbriel windows --json | jq -r '.[] | "\(.workspace):\(.id):\(.title):\(.app_id)"' | wofi --dmenu --matching=fuzzy --insensitive)
+    if [ -n "$selected" ]; then
+        # Umbriel workspace ids contain a colon (e.g. "DP-2:1"), so the window id is field 3
+        window_id=$(echo "$selected" | cut -d: -f3)
+        umbriel msg window-focus "$window_id"
+    fi
+    exit
+fi
 selected=$(niri msg --json windows | jq -r '.[] | pick(.workspace_id, .id, .title, .app_id) | "\(.workspace_id):\(.id):\(.title):\(.app_id)"' | wofi --dmenu --matching=fuzzy --insensitive)
 if [ -n "$selected" ]; then
     window_id=$(echo "$selected" | cut -d: -f2)

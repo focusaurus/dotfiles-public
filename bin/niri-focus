@@ -13,8 +13,23 @@
 # IFS=$'\n\t'
 # ---- End unofficial bash strict mode boilerplate
 
+# Works under niri and Umbriel: both report windows as JSON with app_id/title,
+# so the jq filters below are shared. UMBRIEL_SOCKET is set in Umbriel sessions.
+is_umbriel() {
+  [[ -n "${UMBRIEL_SOCKET:-}" ]]
+}
+
 find_window() {
   filter="$1"
+  if is_umbriel; then
+    id=$(umbriel windows --json |
+      jq --raw-output "[.[] | select(${filter})][0] .id // \"\"")
+    if [[ -n "${id}" ]]; then
+      umbriel msg window-focus "${id}"
+      return 0
+    fi
+    return 1
+  fi
   id=$(niri msg --json windows |
     jq --raw-output "[.[] | select(${filter})][0] .id // \"\"")
   if [[ -n "${id}" ]]; then
@@ -152,7 +167,11 @@ gedit)
   find_window '.app_id == "org.gnome.gedit"' || gedit
   ;;
 previous)
-  niri msg action focus-window-previous
+  if is_umbriel; then
+    umbriel msg window-focus-last
+  else
+    niri msg action focus-window-previous
+  fi
   ;;
 slack)
   find_window '.app_id == "Slack"' || launch slack

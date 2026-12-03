@@ -87,7 +87,11 @@ main() {
   ~/bin/log "$0" "$@"
   export PATH=/usr/local/bin:$PATH
   direction="$1"
-  app=$(niri msg --json focused-window | jq --raw-output '.app_id')
+  local focused_cmd=(niri msg --json focused-window)
+  if [[ -n "${UMBRIEL_SOCKET:-}" ]]; then
+    focused_cmd=(umbriel focused-window --json)
+  fi
+  app=$("${focused_cmd[@]}" | jq --raw-output '.app_id')
   case "${app}" in
   *firefox* | *chrome* | *obsidian*)
     nav_browser "${direction}"

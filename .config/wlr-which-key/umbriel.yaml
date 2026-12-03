@@ -1,0 +1,314 @@
+# Umbriel + Noctalia variant of config.yaml (the niri one stays in config.yaml).
+# Bound to F10 in ~/.config/umbriel/config.toml as `wlr-which-key umbriel`.
+# niri-focus and niri-focus-window-fuzzy detect Umbriel themselves, so those
+# entries are unchanged; only compositor-specific commands differ.
+font: "Hack Nerd Font 16"
+background: "#3d95d6"
+color: "#0a1122"
+border: "#0a1122"
+separator: " ➜ "
+border_width: 2
+
+# Anchor and margin
+# anchor: center # One of center, left, right, top, bottom, bottom-left, top-left, etc.
+menu:
+  - key: "."
+    desc: "previous"
+    cmd: "niri-focus previous"
+
+  - key: "a"
+    desc: "applications"
+    submenu:
+      - key: "b"
+        desc: "bambu-studio"
+        cmd: "niri-focus bambustudio"
+
+      - key: "c"
+        desc: "calculator"
+        cmd: "niri-focus calculator"
+
+      - key: "f"
+        desc: "freecad"
+        cmd: "niri-focus freecad"
+
+      - key: "g"
+        desc: "gedit"
+        cmd: "niri-focus gedit"
+
+      - key: "i"
+        desc: "iwgtk"
+        cmd: "iwgtk"
+
+      - key: "m"
+        desc: "musescore"
+        cmd: "niri-focus musescore"
+
+      - key: "o"
+        desc: "orca slicer"
+        cmd: "niri-focus orcaslicer"
+
+      - key: "s"
+        desc: "snapmaker orca"
+        cmd: "niri-focus snapmakerorca"
+
+      - key: "p"
+        desc: "prusa slicer"
+        cmd: "niri-focus prusaslicer"
+
+      - key: "C"
+        desc: "creality print"
+        cmd: "niri-focus crealityprint"
+
+
+      - key: "v"
+        desc: "vial"
+        cmd: "niri-focus vial"
+
+  - key: "b"
+    desc: "browser"
+    cmd: "niri-focus browser"
+
+  - key: "c"
+    desc: "calendar"
+    cmd: "niri-focus calendar"
+
+  - key: "e"
+    desc: "email"
+    cmd: "niri-focus email"
+
+  - key: "f"
+    desc: "freecad"
+    cmd: "niri-focus freecad"
+
+  - key: "E"
+    desc: "emoji"
+    cmd: "noctalia msg panel-toggle launcher /emo"
+
+  - key: "F"
+    desc: "fuzzball"
+    cmd: "fuzz-script-choose"
+
+  - key: "h"
+    desc: "hamr launcher"
+    cmd: "hamr toggle"
+
+  - key: "i"
+    desc: "IDE (VS Code)"
+    cmd: "niri-focus vscode"
+
+  - key: "j"
+    desc: "journal"
+    submenu:
+      - key: "j"
+        desc: "note: add to obsidian daily note"
+        cmd: "~/bin/journal-append-prompt ~/codecommit/exocortex/personal"
+      - key: "t"
+        desc: "task: add to obsidian daily note"
+        cmd: "~/fuzzball/obsidian-task"
+      - key: "h"
+        desc: "hobby: add to hobby inbox"
+        cmd: "~/fuzzball/obsidian-hobby"
+
+  - key: "l"
+    desc: "linear"
+    cmd: "niri-focus linear"
+
+  - key: "m"
+    desc: "music"
+    cmd: "niri-focus music"
+
+  - key: "u"
+    desc: "mUsic"
+    submenu:
+      - key: "t"
+        desc: "toggle"
+        cmd: "mpc toggle;playerctl play-pause"
+
+      - key: "a"
+        desc: "ario"
+        cmd: "niri-focus ario"
+
+      - key: "e"
+        desc: "euphonica"
+        cmd: "niri-focus euphonica"
+
+      - key: "p"
+        desc: "play"
+        # cmd: "mpc play"
+        cmd: "mpc play;playerctl play"
+
+      - key: "u"
+        desc: "pause"
+        cmd: "mpc pause;playerctl pause"
+
+      - key: "v"
+        desc: "volume (pavucontrol)"
+        cmd: "niri-focus volume"
+
+  - key: "n"
+    desc: "umbriel"
+    submenu:
+      - key: "b"
+        desc: "toggle sidebar"
+        cmd: "noctalia msg bar-toggle sidebar"
+
+      - key: "D"
+        desc: "Dell monitor on/off"
+        cmd: "umbriel msg output-toggle 'Dell Inc. DELL U2724DE 80CK9P3'"
+
+      - key: "f"
+        desc: "toggle maximize to edges"
+        cmd: "umbriel msg window-toggle-maximize-to-edges"
+
+      - key: "h"
+        desc: "move left"
+        cmd: "umbriel msg window-focus-last && umbriel msg column-move-left"
+
+      - key: "j"
+        desc: "move down"
+        cmd: "umbriel msg window-focus-last && umbriel msg window-move-to-workspace-next"
+
+      - key: "k"
+        desc: "move up"
+        cmd: "umbriel msg window-focus-last && umbriel msg window-move-to-workspace-previous"
+
+      - key: "K"
+        desc: "show keybindings"
+        cmd: "umbriel msg cheatsheet-toggle"
+
+      - key: "l"
+        desc: "move right"
+        cmd: "umbriel msg window-focus-last && umbriel msg column-move-right"
+
+      - key: "m"
+        desc: "monitor right"
+        cmd: "umbriel msg window-move-to-output-right"
+
+      - key: "M"
+        desc: "monitor left"
+        cmd: "umbriel msg window-move-to-output-left"
+
+      - key: "q"
+        desc: "quit"
+        cmd: "umbriel msg session-quit"
+
+      - key: "s"
+        desc: "side by side"
+        cmd: "~/bin/umbriel-side-by-side"
+
+      # Not ported yet: L layout (~/fuzzball/niri-layout). arandr is X11-only.
+
+  - key: "o"
+    desc: "obsidian"
+    cmd: "niri-focus obsidian"
+
+  - key: "p"
+    desc: "1password"
+    cmd: "niri-focus 1password"
+
+  # - key: "r"
+  #   desc: "run (ulauncher)"
+  #   cmd: "ulauncher-toggle"
+  #
+  - key: "r"
+    desc: "run (fuzzel)"
+    cmd: "fuzzel"
+
+  - key: "s"
+    desc: "slack"
+    cmd: "niri-focus slack"
+
+  - key: "t"
+    desc: "terminal"
+    cmd: "niri-focus terminal"
+
+  - key: "T"
+    desc: "trello"
+    cmd: "niri-focus trello"
+
+  - key: "v"
+    desc: "volume"
+    submenu:
+      - key: ["0", "_"]
+        desc: "zero"
+        cmd: "volume 0%"
+
+      - key: ["1", "_"]
+        desc: "10%"
+        cmd: "volume 10%"
+
+      - key: ["2", "_"]
+        desc: "20%"
+        cmd: "volume 20%"
+
+      - key: ["3", "_"]
+        desc: "30%"
+        cmd: "volume 30%"
+
+      - key: ["4", "f"]
+        desc: "40%"
+        cmd: "volume 40%"
+
+      - key: ["5", "_"]
+        desc: "50%"
+        cmd: "volume 50%"
+
+      - key: ["6", "s"]
+        desc: "60%"
+        cmd: "volume 60%"
+
+      - key: ["7", "_"]
+        desc: "70%"
+        cmd: "volume 70%"
+
+      - key: ["8", "e"]
+        desc: "80%"
+        cmd: "volume 80%"
+
+      - key: ["9", "n"]
+        desc: "90%"
+        cmd: "volume 90%"
+
+      - key: ["h", "o"]
+        desc: "100%"
+        cmd: "volume 100%"
+
+      - key: ["d", "_"]
+        desc: "down"
+        cmd: "volume -10%"
+
+      - key: ["u", "_"]
+        desc: "up"
+        cmd: "volume +10%"
+
+      - key: ["a", "_"]
+        desc: "adjust"
+        cmd: "/home/plyons/fuzzball/volume-adjust"
+
+      - key: ["m", "_"]
+        desc: "mute"
+        cmd: "volume mute"
+
+      - key: ["M", "_"]
+        desc: "unmute"
+        cmd: "volume unmute"
+
+      - key: ["t", "_"]
+        desc: "toggle-mute"
+        cmd: "volume-toggle-mute"
+
+      - key: "v"
+        desc: "volume (pavucontrol)"
+        cmd: "niri-focus volume"
+
+  - key: "w"
+    desc: "windows"
+    cmd: "niri-focus-window-fuzzy"
+
+  - key: "x"
+    desc: "exec fuzzy (wofi)"
+    cmd: "wofi --matching=fuzzy --insensitive --show=drun,run"
+
+  - key: "z"
+    desc: "zed"
+    cmd: "niri-focus zed"

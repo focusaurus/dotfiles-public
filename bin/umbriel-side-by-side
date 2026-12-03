@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+
+# Please Use Google Shell Style: https://google.github.io/styleguide/shell.xml
+
+# ---- Start unofficial bash strict mode boilerplate
+# http://redsymbol.net/articles/unofficial-bash-strict-mode/
+set -o errexit  # always exit on error
+set -o errtrace # trap errors in functions as well
+set -o pipefail # don't ignore exit codes when piping output
+set -u          # error on reference to unknown variable
+# set -x # enable debugging
+
+IFS=$'\n\t'
+# ---- End unofficial bash strict mode boilerplate
+
+# Umbriel port of niri-side-by-side.
+#
+# Put the focused window (A) and a window picked with wofi (B) side by side:
+# B moves to A's workspace, into the column just right of A, both columns get
+# half the screen width, and focus returns to A.
+
+# Prints the JSON object for one window id
+window_json() {
+  umbriel windows --json | jq --arg id "$1" '.[] | select(.id == $id)'
+}
+
+# Prints a window's column index
+column_of() {
+  window_json "$1" | jq -r '.column'
+}
+
+main() {
+  local a_json a_id a_ws a_output ws_name
+  a_json="$(umbriel focused-window --json)"
+  a_id="$(jq -r '.id // empty' <<<"${a_json}")"
+  if [[ -z "${a_id}" ]]; then
+    notify-send "side by side" "No focused window"
+    exit 1
+  fi
+  a_ws="$(jq -r '.workspace' <<<"${a_json}")"
+  a_output="$(jq -r '.output' <<<"${a_json}")"
+  ws_name="$(umbriel workspaces --json |
+    jq -r --arg ws "${a_ws}" '.[] | select(.id == $ws) | .name')"
+
+  # Pick B from every other tiled window: "workspace | title | app_id | id"
+  local selected b_id
+  selected="$(umbriel windows --json |
+    jq -r --arg a "${a_id}" \
+      '.[] | select(.id != $a and .floating == false)
+        | "\(.workspace) | \(.title) | \(.app_id) | \(.id)"' |
+    wofi --dmenu --insensitive --matching=fuzzy --prompt "side by side with")" || true
+  if [[ -z "${selected}" ]]; then
+    exit 0
+  fi
+  b_id="${selected##* | }"
+
+  # Bring B to A's workspace (moving the focused window, so focus B first)
+  local b_ws
+  b_ws="$(window_json "${b_id}" | jq -r '.workspace')"
+  if [[ "${b_ws}" != "${a_ws}" ]]; then
+    umbriel msg window-focus "${b_id}"
+    umbriel msg window-move-to-workspace "${ws_name}" --output "${a_output}"
+  fi
+
+  # Nudge B's column until it sits directly right of A. Positions are
+  # re-read after every move, so where Umbriel inserted B doesn't matter.
+  umbriel msg window-focus "${b_id}"
+  local a_col b_col
+  for _ in $(seq 30); do
+    a_col="$(column_of "${a_id}")"
+    b_col="$(column_of "${b_id}")"
+    if ((b_col == a_col + 1)); then
+      break
+    elif ((b_col == a_col)); then
+      # Stacked in A's column: pull B out to the right
+      umbriel msg window-consume-or-expel-right
+    elif ((b_col > a_col + 1)); then
+      umbriel msg column-move-left
+    else
+      umbriel msg column-move-right
+    fi
+  done
+
+  # Half width each, ending with focus on A
+  umbriel msg window-set-primary-extent 0.5
+  umbriel msg window-focus "${a_id}"
+  umbriel msg window-set-primary-extent 0.5
+}
+
+main "$@"

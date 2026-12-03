@@ -1,0 +1,51 @@
+# Noctalia config (hand-edited). GUI changes land in ~/.local/state/noctalia/settings.toml
+# and override this file. Reference: https://docs.noctalia.dev/noctalia/
+
+# ==============================================================================
+# Sidebar: replaces the eww sidebar (~/.config/eww). One bar per monitor is
+# automatic, so eww's sidebars.sh/watch.sh have no equivalent here.
+[bar]
+order = ["sidebar"]
+
+[bar.sidebar]
+position = "left"
+thickness = 180
+# Full height, flush to the edge, like the eww sidebar
+margin_ends = 0
+margin_edge = 0
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+concave_edge_corners = false
+shadow = false
+# Top: window list plugin (~/.local/share/noctalia/plugins/winlist)
+start = ["winlist"]
+center = []
+# Bottom block, in eww's order: workspace, volume+mic, battery, tray, date, time
+end = ["workspaces", "volume", "mic", "battery", "tray", "date", "time"]
+
+# ==============================================================================
+# Widgets
+[widget.winlist]
+type = "plyons/winlist:bar"
+
+[widget.workspaces]
+style = "regular"
+show_labels = true
+label_source = "name"
+
+[widget.mic]
+type = "volume"
+device = "input"
+
+[widget.date]
+type = "clock"
+format = "{:%a %b %d}"
+vertical_format = "{:%a %b %d}"
+
+[widget.time]
+type = "clock"
+format = "{:%I:%M %p}"
+vertical_format = "{:%I:%M %p}"
