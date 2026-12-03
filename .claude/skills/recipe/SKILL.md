@@ -34,5 +34,9 @@ Load a recipe web page, analyze the recipe ingredients, steps, process, etc, and
   - For example, in a baking situation, one bowl on the scale for all the dry ingredients which can be weighed in ahead of time
   - Then a second bowl for all the wet ingredients
   - Then ready to proceed to combine and form the batter
+- Put the amounts directly in the prep steps instead of constant cross-referencing between the instructions and the ingredients list.
+  - Instead of "Add the flour and baking soda" and the amounts are up at the top, make distinct steps:
+  - add 180g flour to the bowl
+  - add 10g baking soda to the bowl
 
 Generally the end result should be closer to "recipe assembly language" than standard web recipe prose. Just tell me what to do in what order.
