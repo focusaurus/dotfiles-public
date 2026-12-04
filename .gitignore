@@ -410,3 +410,9 @@ aur.archlinux.org/yay
 /.config/OrcaSlicer/python/pycache
 /.config/OrcaSlicer/user_backup-*
 /.config/lazygit/state.yml.lock
+/.config/OrcaSlicer/OrcaSlicer.conf.lock
+/.config/OrcaSlicer/orca_plugins
+/.config/OrcaSlicer/orca_refresh_token.lock
+/.config/OrcaSlicer/orca_refresh_token.sec
+/.config/OrcaSlicer/user/d4a1dfc9-cb98-451e-bc0d-74ef00f4a512
+/.config/OrcaSlicer/user.lock
