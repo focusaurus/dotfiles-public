@@ -325,7 +325,7 @@ numlock_toggle = true
 # their most recently focused row when focus leaves and later returns.
 # https://docs.noctalia.dev/umbriel/layout/
 [layout]
-gap = 2
+gap = 0
 # mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
 extent_presets = [0.33333, 0.5, 0.66667, 1.0]
 

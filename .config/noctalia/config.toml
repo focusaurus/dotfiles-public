@@ -20,6 +20,7 @@ radius_bottom_left = 0
 radius_bottom_right = 0
 concave_edge_corners = false
 shadow = false
+hover_highlight = false   # no tint oval over the whole window list
 # Top: window list plugin (~/.local/share/noctalia/plugins/winlist)
 start = ["winlist"]
 center = []
