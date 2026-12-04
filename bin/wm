@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+
+# Please Use Google Shell Style: https://google.github.io/styleguide/shell.xml
+
+# ---- Start unofficial bash strict mode boilerplate
+# http://redsymbol.net/articles/unofficial-bash-strict-mode/
+set -o errexit  # always exit on error
+set -o errtrace # trap errors in functions as well
+set -o pipefail # don't ignore exit codes when piping output
+set -u          # error on reference to unknown variable
+# set -x # enable debugging
+
+IFS=$'\n\t'
+# ---- End unofficial bash strict mode boilerplate
+
+# wm: run a window-manager action on whichever desktop is running.
+#
+#   wm <action>    e.g. `wm move-left`, `wm keybindings`
+#   wm --list      list actions
+#
+# Companion to ~/bin/focus, which owns desktop detection (`focus --desktop`).
+# Each action has one implementation per desktop (niri, umbriel) so callers
+# such as ~/.config/wlr-which-key/config.yaml stay desktop-agnostic.
+
+# The Dell monitor, matched by model so the connector (DP-2/DP-3/DP-4) doesn't matter
+DELL_MODEL="DELL U2724DE"
+DELL_UMBRIEL_ID="Dell Inc. DELL U2724DE 80CK9P3"
+
+usage() {
+  cat <<'EOF'
+Usage: wm <action> | --list
+
+Run a window-manager action on the running desktop (niri or umbriel).
+EOF
+}
+
+# ---------------------------------------------------------------------------
+# niri
+
+niri_dell_toggle() {
+  local name enabled
+  name="$(niri msg --json outputs |
+    jq -r --arg model "${DELL_MODEL}" '.[] | select(.model == $model) | .name' |
+    head -1)"
+  if [[ -z "${name}" ]]; then
+    notify-send "wm" "Dell monitor not connected"
+    return 1
+  fi
+  enabled="$(niri msg --json outputs |
+    jq -r --arg n "${name}" '.[$n].current_mode != null')"
+  if [[ "${enabled}" == "true" ]]; then
+    niri msg output "${name}" off
+  else
+    niri msg output "${name}" on
+  fi
+}
+
+wm_niri() {
+  case "$1" in
+  dell-toggle) niri_dell_toggle ;;
+  emoji) rofimoji --skin-tone light --action copy --selector wofi ;;
+  fullscreen) niri msg action toggle-windowed-fullscreen ;;
+  keybindings) niri msg action show-hotkey-overlay ;;
+  monitor-left) niri msg action move-window-to-monitor-left ;;
+  monitor-right) niri msg action move-window-to-monitor-right ;;
+  move-previous-down) niri-move-previous move-window-to-workspace-down ;;
+  move-previous-left) niri-move-previous move-column-left ;;
+  move-previous-right) niri-move-previous move-column-right ;;
+  move-previous-up) niri-move-previous move-window-to-workspace-up ;;
+  quit) niri msg action quit ;;
+  side-by-side) niri-side-by-side ;;
+  toggle-bar) eww-toggle sidebar ;;
+  windows) niri-focus-window-fuzzy ;;
+  *) return 2 ;; # unreachable: main validates the action
+  esac
+}
+
+# ---------------------------------------------------------------------------
+# umbriel (+ noctalia shell)
+
+# Focus the previously focused window, then run an action on it
+umbriel_move_previous() {
+  umbriel msg window-focus-last
+  umbriel msg "$1"
+}
+
+wm_umbriel() {
+  case "$1" in
+  dell-toggle) umbriel msg output-toggle "${DELL_UMBRIEL_ID}" ;;
+  emoji) noctalia msg panel-toggle launcher /emo ;;
+  fullscreen) umbriel msg window-toggle-maximize-to-edges ;;
+  keybindings) umbriel msg cheatsheet-toggle ;;
+  monitor-left) umbriel msg window-move-to-output-left ;;
+  monitor-right) umbriel msg window-move-to-output-right ;;
+  move-previous-down) umbriel_move_previous window-move-to-workspace-next ;;
+  move-previous-left) umbriel_move_previous column-move-left ;;
+  move-previous-right) umbriel_move_previous column-move-right ;;
+  move-previous-up) umbriel_move_previous window-move-to-workspace-previous ;;
+  quit) umbriel msg session-quit ;;
+  side-by-side) umbriel-side-by-side ;;
+  toggle-bar) noctalia msg bar-toggle sidebar ;;
+  windows) niri-focus-window-fuzzy ;; # fuzzy window picker; handles both desktops
+  *) return 2 ;; # unreachable: main validates the action
+  esac
+}
+
+# ---------------------------------------------------------------------------
+
+# Actions, read from wm_umbriel's case labels (every desktop implements all)
+list_actions() {
+  declare -f wm_umbriel |
+    grep -oE '^ +[a-z-]+\)' |
+    tr -d ' )' |
+    sort
+}
+
+main() {
+  if [[ $# -ne 1 ]]; then
+    usage >&2
+    exit 1
+  fi
+  case "$1" in
+  -h | --help)
+    usage
+    return
+    ;;
+  --list)
+    list_actions
+    return
+    ;;
+  esac
+
+  if ! list_actions | grep -qx -- "$1"; then
+    echo "wm: unknown action: $1 (try: wm --list)" >&2
+    exit 2
+  fi
+
+  export PATH="${HOME}/bin:${PATH}"
+  local desktop
+  desktop="$(focus --desktop)"
+  case "${desktop}" in
+  niri) wm_niri "$1" ;;
+  umbriel) wm_umbriel "$1" ;;
+  *)
+    echo "wm: unsupported desktop: ${desktop}" >&2
+    exit 1
+    ;;
+  esac
+}
+
+main "$@"

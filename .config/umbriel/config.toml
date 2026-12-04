@@ -26,7 +26,6 @@ files = []
 [general]
 autostart = [
   "noctalia",
-  "wl-paste --watch cliphist store",
   "udiskie",
   "hamr",
 ]
@@ -248,9 +247,10 @@ numlock_toggle = true
 # Noctalia window switcher: hold Mod, tap Tab to cycle, release to pick
 "Mod+Tab" = "spawn noctalia msg window-switcher hold"
 "Mod+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
-"Ctrl+Shift+V" = { action = "spawn cliphist-choose", repeat = false }
+# Noctalia clipboard history (was: cliphist-choose)
+"Ctrl+Shift+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "F4" = { action = "spawn /home/plyons/bin/copy-link", repeat = false }
-"F10" = { action = "spawn wlr-which-key umbriel", repeat = false }
+"F10" = { action = "spawn wlr-which-key", repeat = false }
 "F11" = { action = "spawn /home/plyons/bin/fuzz-script-choose", repeat = false }
 "F12" = { action = "spawn /home/plyons/bin/fuzz-snippet", repeat = false }
 "Ctrl+F9" = { action = "spawn kando --menu focusaurus", repeat = false }

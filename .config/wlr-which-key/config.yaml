@@ -1,3 +1,5 @@
+# Shared by niri and Umbriel. Desktop-specific details live in ~/bin/focus
+# (apps) and ~/bin/wm (window-manager actions), which detect the running desktop.
 font: "Hack Nerd Font 16"
 background: "#3d95d6"
 color: "#0a1122"
@@ -10,26 +12,26 @@ border_width: 2
 menu:
   - key: "."
     desc: "previous"
-    cmd: "niri-focus previous"
+    cmd: "focus previous"
 
   - key: "a"
     desc: "applications"
     submenu:
       - key: "b"
         desc: "bambu-studio"
-        cmd: "niri-focus bambustudio"
+        cmd: "focus bambustudio"
 
       - key: "c"
         desc: "calculator"
-        cmd: "niri-focus calculator"
+        cmd: "focus calculator"
 
       - key: "f"
         desc: "freecad"
-        cmd: "niri-focus freecad"
+        cmd: "focus freecad"
 
       - key: "g"
         desc: "gedit"
-        cmd: "niri-focus gedit"
+        cmd: "focus gedit"
 
       - key: "i"
         desc: "iwgtk"
@@ -37,48 +39,48 @@ menu:
 
       - key: "m"
         desc: "musescore"
-        cmd: "niri-focus musescore"
+        cmd: "focus musescore"
 
       - key: "o"
         desc: "orca slicer"
-        cmd: "niri-focus orcaslicer"
+        cmd: "focus orcaslicer"
 
       - key: "s"
         desc: "snapmaker orca"
-        cmd: "niri-focus snapmakerorca"
+        cmd: "focus snapmakerorca"
 
       - key: "p"
         desc: "prusa slicer"
-        cmd: "niri-focus prusaslicer"
+        cmd: "focus prusaslicer"
 
       - key: "C"
         desc: "creality print"
-        cmd: "niri-focus crealityprint"
+        cmd: "focus crealityprint"
 
 
       - key: "v"
         desc: "vial"
-        cmd: "niri-focus vial"
+        cmd: "focus vial"
 
   - key: "b"
     desc: "browser"
-    cmd: "niri-focus browser"
+    cmd: "focus browser"
 
   - key: "c"
     desc: "calendar"
-    cmd: "niri-focus calendar"
+    cmd: "focus calendar"
 
   - key: "e"
     desc: "email"
-    cmd: "niri-focus email"
+    cmd: "focus email"
 
   - key: "f"
     desc: "freecad"
-    cmd: "niri-focus freecad"
+    cmd: "focus freecad"
 
   - key: "E"
     desc: "emoji"
-    cmd: "rofimoji --skin-tone light --action copy --selector wofi"
+    cmd: "wm emoji"
 
   - key: "F"
     desc: "fuzzball"
@@ -90,7 +92,7 @@ menu:
 
   - key: "i"
     desc: "IDE (VS Code)"
-    cmd: "niri-focus vscode"
+    cmd: "focus vscode"
 
   - key: "j"
     desc: "journal"
@@ -107,11 +109,11 @@ menu:
 
   - key: "l"
     desc: "linear"
-    cmd: "niri-focus linear"
+    cmd: "focus linear"
 
   - key: "m"
     desc: "music"
-    cmd: "niri-focus music"
+    cmd: "focus music"
 
   - key: "u"
     desc: "mUsic"
@@ -122,11 +124,11 @@ menu:
 
       - key: "a"
         desc: "ario"
-        cmd: "niri-focus ario"
+        cmd: "focus ario"
 
       - key: "e"
         desc: "euphonica"
-        cmd: "niri-focus euphonica"
+        cmd: "focus euphonica"
 
       - key: "p"
         desc: "play"
@@ -139,74 +141,66 @@ menu:
 
       - key: "v"
         desc: "volume (pavucontrol)"
-        cmd: "niri-focus volume"
+        cmd: "focus volume"
 
   - key: "n"
-    desc: "niri"
+    desc: "window manager"
     submenu:
-      - key: "a"
-        desc: "arandr"
-        cmd: "arandr"
-
       - key: "b"
         desc: "toggle sidebar"
-        cmd: "~/bin/eww-toggle sidebar"
+        cmd: "wm toggle-bar"
 
       - key: "D"
-        desc: "Dell monitor output DP-4 off"
-        cmd: "nir msg output DP-4 off"
+        desc: "Dell monitor on/off"
+        cmd: "wm dell-toggle"
 
       - key: "f"
         desc: "toggle fullscreen"
-        cmd: "niri msg action toggle-windowed-fullscreen"
+        cmd: "wm fullscreen"
 
       - key: "h"
         desc: "move left"
-        cmd: "niri-move-previous move-column-left"
+        cmd: "wm move-previous-left"
 
       - key: "j"
         desc: "move down"
-        cmd: "niri-move-previous move-window-to-workspace-down"
+        cmd: "wm move-previous-down"
 
       - key: "k"
         desc: "move up"
-        cmd: "niri-move-previous move-window-to-workspace-up"
+        cmd: "wm move-previous-up"
 
       - key: "K"
         desc: "show keybindings"
-        cmd: "niri msg action show-hotkey-overlay"
+        cmd: "wm keybindings"
 
       - key: "l"
         desc: "move right"
-        cmd: "niri-move-previous move-column-right"
-
-      - key: "L"
-        desc: "layout"
-        cmd: "~/fuzzball/niri-layout"
+        cmd: "wm move-previous-right"
 
       - key: "m"
         desc: "monitor right"
-        cmd: "niri msg action move-window-to-monitor-right"
+        cmd: "wm monitor-right"
 
       - key: "M"
         desc: "monitor left"
-        cmd: "niri msg action move-window-to-monitor-left"
+        cmd: "wm monitor-left"
 
       - key: "s"
         desc: "side by side"
-        cmd: "~/bin/niri-side-by-side"
+        cmd: "wm side-by-side"
 
       - key: "q"
         desc: "quit"
-        cmd: "niri msg action quit"
+        cmd: "wm quit"
 
   - key: "o"
     desc: "obsidian"
-    cmd: "niri-focus obsidian"
+    cmd: "focus obsidian"
 
   - key: "p"
     desc: "1password"
-    cmd: "niri-focus 1password"
+    cmd: "focus 1password"
 
   # - key: "r"
   #   desc: "run (ulauncher)"
@@ -218,15 +212,15 @@ menu:
 
   - key: "s"
     desc: "slack"
-    cmd: "niri-focus slack"
+    cmd: "focus slack"
 
   - key: "t"
     desc: "terminal"
-    cmd: "niri-focus terminal"
+    cmd: "focus terminal"
 
   - key: "T"
     desc: "trello"
-    cmd: "niri-focus trello"
+    cmd: "focus trello"
 
   - key: "v"
     desc: "volume"
@@ -301,7 +295,7 @@ menu:
 
       - key: "v"
         desc: "volume (pavucontrol)"
-        cmd: "niri-focus volume"
+        cmd: "focus volume"
 
   - key: "V"
     desc: "vicinae launcher"
@@ -309,7 +303,7 @@ menu:
 
   - key: "w"
     desc: "windows"
-    cmd: "niri-focus-window-fuzzy"
+    cmd: "wm windows"
 
   - key: "x"
     desc: "exec fuzzy (wofi)"
@@ -317,4 +311,4 @@ menu:
 
   - key: "z"
     desc: "zed"
-    cmd: "niri-focus zed"
+    cmd: "focus zed"

@@ -49,3 +49,14 @@ vertical_format = "{:%a %b %d}"
 type = "clock"
 format = "{:%I:%M %p}"
 vertical_format = "{:%I:%M %p}"
+
+# ==============================================================================
+# Clipboard history and emoji picker auto-paste. Ctrl+Shift+V is the Umbriel
+# keybind that opens the clipboard panel, so auto-paste must not simulate it
+# (the default "auto" sends Ctrl+Shift+V in terminals). kitty maps ctrl+v to
+# paste, and GUI apps use it too.
+[shell]
+clipboard_auto_paste = "ctrl_v"
+
+[shell.launcher]
+auto_paste = "ctrl_v"

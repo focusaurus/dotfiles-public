@@ -6,13 +6,231 @@
 # http://redsymbol.net/articles/unofficial-bash-strict-mode/
 set -o errexit  # always exit on error
 set -o errtrace # trap errors in functions as well
-set -o pipefail # do nott ignore exit codes when piping output
-# set -x          # enable debugging
+set -o pipefail # don't ignore exit codes when piping output
+set -u          # error on reference to unknown variable
+# set -x # enable debugging
 
-IFS="$(printf "\n\t")"
+IFS=$'\n\t'
 # ---- End unofficial bash strict mode boilerplate
-app_lua_cli="awesome-client"
-if [[ "$(uname)" == "Darwin" ]]; then
-  app_lua_cli="hs"
-fi
-echo "require('focus').${1}()" | "${app_lua_cli}"
+
+# focus: focus an application window by keyword, launching it if needed.
+#
+#   focus <keyword>   focus (or launch) the target, e.g. `focus browser`
+#   focus --list      list the keywords known on this desktop
+#   focus --desktop   print the detected desktop backend
+#
+# Desktop-specific details live here, not in callers. Backends:
+#   macos    delegate to Hammerspoon: require('focus')[keyword]()
+#   umbriel  `umbriel` IPC (detected by $UMBRIEL_SOCKET)
+#   niri     `niri msg` IPC (detected by $NIRI_SOCKET)
+# niri and umbriel share the keyword table below: both report windows as JSON
+# with app_id and title, so the same jq filters select windows on either.
+
+usage() {
+  cat <<'EOF'
+Usage: focus <keyword> | --list | --desktop
+
+Focus an application window by keyword, launching it if needed.
+EOF
+}
+
+# ---------------------------------------------------------------------------
+# Desktop detection
+
+detect_desktop() {
+  if [[ "$(uname)" == "Darwin" ]]; then
+    echo macos
+  elif [[ -n "${UMBRIEL_SOCKET:-}" ]]; then
+    echo umbriel
+  elif [[ -n "${NIRI_SOCKET:-}" ]]; then
+    echo niri
+  else
+    echo unknown
+  fi
+}
+
+DESKTOP="$(detect_desktop)"
+
+# ---------------------------------------------------------------------------
+# Window backends: list windows as JSON, focus by id, focus previous window
+
+wm_windows_json() {
+  case "${DESKTOP}" in
+  umbriel) umbriel windows --json ;;
+  niri) niri msg --json windows ;;
+  esac
+}
+
+wm_focus_id() {
+  case "${DESKTOP}" in
+  umbriel) umbriel msg window-focus "$1" ;;
+  niri) niri msg action focus-window --id "$1" ;;
+  esac
+}
+
+wm_focus_previous() {
+  case "${DESKTOP}" in
+  umbriel) umbriel msg window-focus-last ;;
+  niri) niri msg action focus-window-previous ;;
+  esac
+}
+
+# ---------------------------------------------------------------------------
+# Helpers shared by the wayland keyword table
+
+# Focus the first window matching a jq filter. Returns 1 if none matched.
+find_window() {
+  local filter="$1" id
+  id="$(wm_windows_json |
+    jq --raw-output "[.[] | select(${filter})][0] .id // \"\"")"
+  if [[ -n "${id}" ]]; then
+    wm_focus_id "${id}"
+    return 0
+  fi
+  return 1
+}
+
+# Start a program detached from this script
+launch() {
+  nohup "$@" &>/dev/null &
+}
+
+# Focus a window matching the filter, or launch the command
+focus_or_launch() {
+  local filter="$1"
+  shift
+  find_window "${filter}" || launch "$@"
+}
+
+hotkey_alt() {
+  wtype -d 10 -M alt -k "$1" -m alt
+}
+
+focus_browser() {
+  if [[ "$(hostname)" == "leop" ]]; then
+    focus_or_launch '.app_id == "firefox"' firefox
+    return
+  fi
+  local filter='.app_id == "firefox" and (.title | startswith("main:"))'
+  if ! find_window "${filter}"; then
+    launch firefox
+  fi
+  find_window "${filter}" || true
+}
+
+# A firefox window by title prefix (e.g. "calendar:"), else the main browser
+focus_firefox_prefix() {
+  find_window ".app_id == \"firefox\" and (.title | startswith(\"$1\"))" ||
+    focus_browser
+}
+
+# ---------------------------------------------------------------------------
+# Wayland keyword table (niri and umbriel). Keep keywords in sorted order;
+# `focus --list` reads them from this function.
+
+focus_wayland() {
+  case "$1" in
+  1password) focus_or_launch '.app_id == "com.onepassword.OnePassword"' 1password ;;
+  ario) focus_or_launch '.app_id == "ario"' ario ;;
+  bambustudio)
+    # bambustudio-appimage, run directly (Xwayland)
+    find_window '.app_id == "BambuStudio"' || bambustudio
+    ;;
+  browser | firefox) focus_browser ;;
+  calculator) focus_or_launch '.app_id == "mate-calc"' mate-calc ;;
+  calendar) focus_firefox_prefix "calendar:" ;;
+  crealityprint) focus_or_launch '.app_id == "Creality Print"' /opt/creality-print/CrealityPrint ;;
+  email)
+    focus_browser
+    hotkey_alt 1
+    ;;
+  euphonica) focus_or_launch '.app_id == "euphonica"' euphonica ;;
+  freecad) focus_or_launch '.app_id == "org.freecad.FreeCAD" or .app_id == "FreeCAD"' freecad ;;
+  gedit) focus_or_launch '.app_id == "org.gnome.gedit"' gedit ;;
+  ghostty) focus_or_launch '.app_id == "com.mitchellh.ghostty" and .title != "gofi"' ghostty ;;
+  gofi) focus_or_launch '.title == "gofi"' ghostty --title="gofi" -e gofi ~/.config/gofi/niri.kdl ;;
+  linear) focus_firefox_prefix "linear:" ;;
+  musescore) focus_or_launch '.app_id == "MuseScore4"' mscore ;;
+  music) focus_firefox_prefix "music:" ;;
+  obsidian)
+    focus_or_launch '.app_id == "md.obsidian.Obsidian"' \
+      obsidian --enable-features=UseOzonePlatform --ozone-platform=wayland
+    ;;
+  orcaslicer) focus_or_launch '.app_id == "orca-slicer"' orca-slicer ;;
+  previous) wm_focus_previous ;;
+  prusaslicer) focus_or_launch '.app_id == "prusa-slicer"' prusa-slicer ;;
+  slack) focus_or_launch '.app_id == "Slack"' slack ;;
+  snapmakerorca)
+    focus_or_launch '.app_id == "Snapmaker_Orca"' \
+      /opt/snapmaker-orca-appimage/snapmaker-orca-appimage.AppImage
+    ;;
+  terminal | kitty) focus_or_launch '.app_id == "kitty"' kitty ;;
+  trello) focus_firefox_prefix "trello:" ;;
+  vial) focus_or_launch '.app_id == "Vial"' Vial ;;
+  volume) focus_or_launch '.app_id == "org.pulseaudio.pavucontrol"' pavucontrol ;;
+  vscode) focus_or_launch '.app_id == "code-oss"' code ;;
+  zed) focus_or_launch '.app_id == "dev.zed.Zed"' zeditor ;;
+  *)
+    echo "focus: unknown keyword: $1 (try: focus --list)" >&2
+    return 2
+    ;;
+  esac
+}
+
+# Print the keywords from focus_wayland's case labels
+list_wayland_keywords() {
+  declare -f focus_wayland |
+    grep -oE '^ +[a-z0-9 |]+\)' |
+    tr -d ' )' |
+    tr '|' '\n' |
+    sort
+}
+
+# ---------------------------------------------------------------------------
+# macOS: Hammerspoon's focus module owns the keyword table
+
+focus_macos() {
+  echo "require('focus')['$1']()" | hs
+}
+
+# ---------------------------------------------------------------------------
+
+main() {
+  if [[ $# -ne 1 ]]; then
+    usage >&2
+    exit 1
+  fi
+  case "$1" in
+  -h | --help)
+    usage
+    return
+    ;;
+  --desktop)
+    echo "${DESKTOP}"
+    return
+    ;;
+  esac
+
+  case "${DESKTOP}" in
+  macos)
+    if [[ "$1" == "--list" ]]; then
+      echo "focus --list: see the focus module in ~/.hammerspoon/focus.lua" >&2
+      exit 1
+    fi
+    focus_macos "$1"
+    ;;
+  niri | umbriel)
+    if [[ "$1" == "--list" ]]; then
+      list_wayland_keywords
+      return
+    fi
+    focus_wayland "$1"
+    ;;
+  *)
+    echo "focus: no supported desktop detected (need macOS, \$UMBRIEL_SOCKET, or \$NIRI_SOCKET)" >&2
+    exit 1
+    ;;
+  esac
+}
+
+main "$@"
