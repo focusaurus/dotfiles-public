@@ -51,7 +51,7 @@ local function rowFor(item)
 end
 
 local function separator(key)
-  return ui.row({ key = key, width = ROW_WIDTH, height = 1, fill = "outline" }, {})
+  return ui.row({ key = key, width = ROW_WIDTH, height = 1, fill = "outline_variant" }, {})
 end
 
 local function render()
