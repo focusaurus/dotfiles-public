@@ -3,9 +3,7 @@ arch-refresh-package-db() {
 }
 
 arch-install-package() {
-  # yay --nodiffmenu --sync "$@"
-  GIT_DIR= yay --sync "$@"
-  # yup "$@"
+  env -u GIT_DIR -u GIT_WORK_TREE yay --sync "$@"
   hash -r
 }
 
