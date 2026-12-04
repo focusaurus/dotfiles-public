@@ -416,3 +416,4 @@ aur.archlinux.org/yay
 /.config/OrcaSlicer/orca_refresh_token.sec
 /.config/OrcaSlicer/user/d4a1dfc9-cb98-451e-bc0d-74ef00f4a512
 /.config/OrcaSlicer/user.lock
+/.config/OrcaSlicer/u1control/presence.json
