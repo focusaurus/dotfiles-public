@@ -27,7 +27,6 @@ files = []
 autostart = [
   "noctalia",
   "udiskie",
-  "hamr",
 ]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
@@ -57,9 +56,9 @@ GDK_BACKEND = "wayland"
 # `umbriel outputs`.
 # https://docs.noctalia.dev/umbriel/configuration/#events
 #
-# [events]
-# lid_close = "umbriel msg output-disable eDP-1"
-# lid_open = "umbriel msg output-enable eDP-1"
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
 
 # ==============================================================================
 # Screencast

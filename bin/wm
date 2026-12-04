@@ -99,7 +99,7 @@ wm_umbriel() {
   quit) umbriel msg session-quit ;;
   side-by-side) umbriel-side-by-side ;;
   toggle-bar) noctalia msg bar-toggle sidebar ;;
-  windows) niri-focus-window-fuzzy ;; # fuzzy window picker; handles both desktops
+  windows) noctalia msg panel-toggle launcher /win ;;
   *) return 2 ;; # unreachable: main validates the action
   esac
 }

@@ -25,17 +25,9 @@ menu:
         desc: "calculator"
         cmd: "focus calculator"
 
-      - key: "f"
-        desc: "freecad"
-        cmd: "focus freecad"
-
       - key: "g"
         desc: "gedit"
         cmd: "focus gedit"
-
-      - key: "i"
-        desc: "iwgtk"
-        cmd: "iwgtk"
 
       - key: "m"
         desc: "musescore"
@@ -85,14 +77,6 @@ menu:
   - key: "F"
     desc: "fuzzball"
     cmd: "fuzz-script-choose"
-
-  - key: "h"
-    desc: "hamr launcher"
-    cmd: "hamr toggle"
-
-  - key: "i"
-    desc: "IDE (VS Code)"
-    cmd: "focus vscode"
 
   - key: "j"
     desc: "journal"
@@ -144,7 +128,7 @@ menu:
         cmd: "focus volume"
 
   - key: "n"
-    desc: "window manager"
+    desc: "noctalia/niri"
     submenu:
       - key: "b"
         desc: "toggle sidebar"
@@ -202,14 +186,6 @@ menu:
     desc: "1password"
     cmd: "focus 1password"
 
-  # - key: "r"
-  #   desc: "run (ulauncher)"
-  #   cmd: "ulauncher-toggle"
-  #
-  - key: "r"
-    desc: "run (fuzzel)"
-    cmd: "fuzzel"
-
   - key: "s"
     desc: "slack"
     cmd: "focus slack"
@@ -217,10 +193,6 @@ menu:
   - key: "t"
     desc: "terminal"
     cmd: "focus terminal"
-
-  - key: "T"
-    desc: "trello"
-    cmd: "focus trello"
 
   - key: "v"
     desc: "volume"
@@ -297,17 +269,9 @@ menu:
         desc: "volume (pavucontrol)"
         cmd: "focus volume"
 
-  - key: "V"
-    desc: "vicinae launcher"
-    cmd: "vicinae toggle"
-
   - key: "w"
     desc: "windows"
     cmd: "wm windows"
-
-  - key: "x"
-    desc: "exec fuzzy (wofi)"
-    cmd: "wofi --matching=fuzzy --insensitive --show=drun,run"
 
   - key: "z"
     desc: "zed"

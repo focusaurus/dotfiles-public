@@ -32,8 +32,24 @@ tool=flameshot
 if [[ "${XDG_SESSION_TYPE}" == "wayland" ]]; then
   tool=grim
   # tool=niri
+  if pgrep -x noctalia >/dev/null; then
+    tool=noctalia
+  fi
 fi
 case "${tool}" in
+noctalia)
+  # Region select, then noctalia's annotation editor; saving writes ${out}.
+  # filename_pattern is strftime-style, so escape any % in the name.
+  pattern="${destfile%.png}"
+  noctalia msg screenshot-region \
+    --annotate \
+    --save-to-file \
+    --no-copy-to-clipboard \
+    --directory "${destdir}" \
+    --filename-pattern "${pattern//%/%%}" \
+    --no-append-mode-suffix \
+    --format png
+  ;;
 niri)
   niri msg action screenshot-window
   ;;
