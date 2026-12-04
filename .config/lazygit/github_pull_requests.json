@@ -1,3 +1,29 @@
 {
-  "/home/plyons": null
+  "/home/plyons": null,
+  "/home/plyons/codecommit/peterlyons.com-zola": [
+    {
+      "headRefName": "squeezebox-v2112",
+      "number": 30,
+      "title": "Squeezebox v2112",
+      "state": "CLOSED",
+      "url": "https://github.com/focusaurus/peterlyons.com-zola/pull/30",
+      "headRepositoryOwner": "focusaurus"
+    },
+    {
+      "headRefName": "revert-zola-links-all-busted",
+      "number": 27,
+      "title": "ACK. zola upgrade changed paths and broke all links.",
+      "state": "MERGED",
+      "url": "https://github.com/focusaurus/peterlyons.com-zola/pull/27",
+      "headRepositoryOwner": "focusaurus"
+    },
+    {
+      "headRefName": "mise-en-place",
+      "number": 49,
+      "title": "mise en place: task runner and devtools management",
+      "state": "MERGED",
+      "url": "https://github.com/focusaurus/peterlyons.com-zola/pull/49",
+      "headRepositoryOwner": "focusaurus"
+    }
+  ]
 }
