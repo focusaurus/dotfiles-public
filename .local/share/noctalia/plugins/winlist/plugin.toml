@@ -1,0 +1,25 @@
+# Sidebar window list: one row per window with an emoji and a cleaned-up title,
+# grouped by workspace, click to focus. Port of ~/.config/eww/windows.sh.
+#
+# service -> subscribes to Umbriel's window/workspace stream once, publishes a
+#            sorted list on "winlist.state", runs focus requests from "winlist.request"
+# bar     -> renders the list (one instance per monitor's bar)
+
+id = "plyons/winlist"
+name = "Window List"
+version = "0.1.0"
+plugin_api = 54
+author = "plyons"
+license = "MIT"
+dependencies = ["umbriel"]
+tags = ["umbriel", "bar"]
+icon = "list"
+description = "Vertical window list with titles for a side bar."
+
+[[widget]]
+id = "bar"
+entry = "bar.luau"
+
+[[service]]
+id = "service"
+entry = "service.luau"
