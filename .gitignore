@@ -409,3 +409,4 @@ aur.archlinux.org/yay
 /.zcompdump.zwc
 /.config/OrcaSlicer/python/pycache
 /.config/OrcaSlicer/user_backup-*
+/.config/lazygit/state.yml.lock
