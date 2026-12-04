@@ -24,7 +24,6 @@ hover_highlight = false   # no tint oval over the whole window list
 # Top: window list plugin (~/.local/share/noctalia/plugins/winlist)
 start = ["winlist"]
 center = []
-# Bottom block, in eww's order: workspace, volume+mic, battery, tray, date, time
 end = ["workspaces",  "tray", "battery", "mic", "volume", "date", "time"]
 
 # ==============================================================================

@@ -17,6 +17,10 @@ if [[ "$(uname)" == "Darwin" ]]; then
 fi
 
 if [[ "${XDG_SESSION_TYPE}" == "wayland" ]]; then
+  if pgrep -x noctalia >/dev/null; then
+    noctalia msg session lock
+    exit
+  fi
   # these come from my web site current color theme
   curious_blue='3d95d6'
   lighter='bbdaf1'
