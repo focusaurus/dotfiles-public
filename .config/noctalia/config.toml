@@ -27,6 +27,12 @@ center = []
 end = ["workspaces",  "tray", "battery", "mic", "volume", "date", "time"]
 
 # ==============================================================================
+# Plugins. Enabling a plugin in the GUI only writes ~/.local/state/noctalia/settings.toml,
+# which is not in the dotfiles, so list them here too.
+[plugins]
+enabled = ["plyons/winlist"]
+
+# ==============================================================================
 # Widgets
 [widget.winlist]
 type = "plyons/winlist:bar"
