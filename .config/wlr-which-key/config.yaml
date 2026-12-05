@@ -186,6 +186,10 @@ menu:
     desc: "1password"
     cmd: "focus 1password"
 
+  - key: "r"
+    desc: "run (launcher)"
+    cmd: "noctalia msg panel-toggle launcher"
+
   - key: "s"
     desc: "slack"
     cmd: "focus slack"
