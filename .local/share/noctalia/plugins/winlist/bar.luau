@@ -10,6 +10,9 @@ local SHOW_ALL_OUTPUTS = true
 local MAX_ROWS = 40
 -- Rows must fit inside the bar thickness (180px in ~/.config/noctalia/config.toml)
 local ROW_WIDTH = 168
+-- App icon size in the row (logical px). The emoji is only used when no icon resolves.
+local ICON_SIZE = 16
+local ICON_GAP = 4
 
 local snapshot = { available = false, items = {} }
 local nonce = 0
@@ -21,7 +24,8 @@ end
 
 local function rowFor(item)
   local text = item.title
-  if item.emoji ~= "" then
+  local hasIcon = item.icon ~= nil and item.icon ~= ""
+  if not hasIcon and item.emoji ~= "" then
     text = item.emoji .. " " .. text
   end
   local fill = "surface_container"
@@ -33,6 +37,13 @@ local function rowFor(item)
     fill = "error"
     color = "on_error"
   end
+  local children = {}
+  local labelWidth = ROW_WIDTH - 12
+  if hasIcon then
+    table.insert(children, ui.image({ path = item.icon, width = ICON_SIZE, height = ICON_SIZE, fit = "contain" }))
+    labelWidth -= ICON_SIZE + ICON_GAP
+  end
+  table.insert(children, ui.label({ text = text, color = color, maxLines = 1, maxWidth = labelWidth }))
   return ui.row({
     key = item.id,
     width = ROW_WIDTH,
@@ -40,14 +51,13 @@ local function rowFor(item)
     radius = 4,
     paddingH = 6,
     paddingV = 2,
+    gap = ICON_GAP,
     align = "center",
     tooltip = item.app_id .. " " .. item.title,
     onClick = function()
       focusWindow(item.id)
     end,
-  }, {
-    ui.label({ text = text, color = color, maxLines = 1, maxWidth = ROW_WIDTH - 12 }),
-  })
+  }, children)
 end
 
 local function separator(key)

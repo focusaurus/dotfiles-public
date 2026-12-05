@@ -1,5 +1,8 @@
 config_version = 20
 
+[battery.device."/org/freedesktop/UPower/devices/battery_hidpp_battery_4"]
+warning_threshold = 10
+
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
@@ -71,8 +74,12 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-2" ]
 [plugins]
 enabled = [ "plyons/winlist" ]
 
-[shell.animation]
-speed = 2.8500000424683094
+[shell]
+clipboard_history_max_entries = 30
+font_family = "Hack Nerd Font Mono"
+
+    [shell.animation]
+    speed = 2.8500000424683094
 
 [theme]
 builtin = "Dracula"

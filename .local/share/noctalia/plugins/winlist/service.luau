@@ -87,6 +87,41 @@ local function titleFor(appId, title)
 end
 
 -- ---------------------------------------------------------------------------
+-- App icons: resolved with the same desktop-entry/icon-theme lookup as the
+-- built-in taskbar. A miss scans the filesystem, so cache by app id (misses too).
+
+local ICON_PX = 32 -- theme size to pick; the bar draws it smaller, so HiDPI stays crisp
+local iconCache = {}
+
+-- Firefox windows used as site-specific browsers (title prefix set per
+-- window) keep their emoji instead of the generic Firefox icon.
+local SSB_PREFIXES = { "calendar:", "music:", "linear:" }
+
+local function isSiteSpecific(appId, title)
+  if appId == nil or not has(string.lower(appId), { "firefox" }) then
+    return false
+  end
+  for _, prefix in ipairs(SSB_PREFIXES) do
+    if startsWith(title or "", prefix) then
+      return true
+    end
+  end
+  return false
+end
+
+local function iconFor(appId, title)
+  if appId == nil or appId == "" or isSiteSpecific(appId, title) then
+    return ""
+  end
+  local cached = iconCache[appId]
+  if cached == nil then
+    cached = noctalia.appIconPath(appId, ICON_PX) or ""
+    iconCache[appId] = cached
+  end
+  return cached
+end
+
+-- ---------------------------------------------------------------------------
 -- Sorting and publishing
 
 local function publish()
@@ -103,6 +138,7 @@ local function publish()
       id = w.id,
       app_id = w.app_id or "",
       title = titleFor(w.app_id, w.title),
+      icon = iconFor(w.app_id, w.title),
       emoji = emojiFor(w.app_id, w.title or ""),
       -- Highlight the window holding focus on the focused workspace. `active`
       -- (keyboard focus) goes false whenever a shell panel takes focus.
@@ -140,7 +176,7 @@ local function publish()
   local parts = { tostring(available) }
   for _, item in ipairs(items) do
     table.insert(parts, table.concat({
-      item.id, item.emoji, item.title, item.app_id, item.output,
+      item.id, item.icon, item.emoji, item.title, item.app_id, item.output,
       tostring(item.active), tostring(item.urgent), tostring(item.last_in_workspace),
     }, "\31"))
   end
