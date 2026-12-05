@@ -202,6 +202,9 @@ enabled = false
 [input.keyboard]
 numlock_toggle = true
 
+[input.touchpad]
+natural_scroll = true
+
 # Focus can follow the pointer across tiled, floating, and pinned windows.
 #
 # [input.focus]
