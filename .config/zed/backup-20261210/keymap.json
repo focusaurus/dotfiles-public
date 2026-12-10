@@ -25,8 +25,10 @@
     "context": "Workspace",
     "bindings": {
       "cmd-p": "command_palette::Toggle",
-      "ctrl+shift+tab":"pane::ActivatePreviousItem",
-      "ctrl+tab":"pane::ActivateNextItem"
+      "ctrl-q": "zed::Quit",
+      "ctrl-p": "command_palette::Toggle",
+      "ctrl-shift-tab":"pane::ActivatePreviousItem",
+      "ctrl-tab":"pane::ActivateNextItem"
     }
   },
   {
@@ -52,13 +54,13 @@
   {
     "context": "Editor && vim_mode == normal",
     "bindings": {
-       "ctrl+c": "editor::Copy"
+       "ctrl-c": "editor::Copy"
     }
   },
   {
     "context": "Editor && vim_mode == visual",
     "bindings": {
-       "ctrl+c": "editor::Copy"
+       "ctrl-c": "editor::Copy"
     }
   },
   {
@@ -95,6 +97,22 @@
   {
     "bindings": {
       "g shift-s": "project_symbols::Toggle"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-v": "editor::Paste",
+      // vim mode binds these to vim::Increment / visual block; take them back
+      "ctrl-a": "editor::SelectAll",
+      "ctrl-q": "zed::Quit",
+      "ctrl-w": "pane::CloseActiveItem"
+    }
+  },
+  {
+    "context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
+    "unbind": {
+      "%": "editor::SelectAll"
     }
   }
 ]
