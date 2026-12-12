@@ -66,3 +66,7 @@ clipboard_auto_paste = "ctrl_v"
 
 [shell.launcher]
 auto_paste = "ctrl_v"
+
+# Order Mod+Tab switcher by most recent activation (Windows-style alt-tab)
+[shell.window_switcher]
+mru = true
