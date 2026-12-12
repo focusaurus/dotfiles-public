@@ -137,7 +137,8 @@ dirs() {
 }
 
 serve-dir() {
-  devd --address 127.0.0.1 --open .
+  miniserve --index=index.html .
+  # devd --address 127.0.0.1 --open .
   # python2 -m SimpleHTTPServer "$@"
 }
 
