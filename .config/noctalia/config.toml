@@ -21,10 +21,11 @@ radius_bottom_right = 0
 concave_edge_corners = false
 shadow = false
 hover_highlight = false   # no tint oval over the whole window list
+widget_spacing = 10
 # Top: window list plugin (~/.local/share/noctalia/plugins/winlist)
 start = ["winlist"]
 center = []
-end = ["workspaces",  "tray", "battery", "mic", "volume", "date", "time"]
+end = ["workspaces",  "tray", "mic", "volume","battery", "date", "time"]
 
 # ==============================================================================
 # Plugins. Enabling a plugin in the GUI only writes ~/.local/state/noctalia/settings.toml,
@@ -42,9 +43,24 @@ style = "regular"
 show_labels = true
 label_source = "name"
 
+[widget.tray]
+scale = 3
+
+[widget.battery]
+scale = 3
+font_scale = 1.5
+capsule = true
+
 [widget.mic]
 type = "volume"
 device = "input"
+font_scale = 1.4
+capsule = true
+
+[widget.volume]
+scale = 3
+font_scale = 1.5
+capsule = true
 
 [widget.date]
 type = "clock"
