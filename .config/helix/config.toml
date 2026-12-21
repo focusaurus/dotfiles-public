@@ -1,0 +1,6 @@
+theme = "catppuccin_latte"
+[editor]
+line-number = "relative"
+[keys.normal.space]
+space = ":write"
+q = ":quit"
