@@ -3,7 +3,14 @@ arch-refresh-package-db() {
 }
 
 arch-install-package() {
-  env -u GIT_DIR -u GIT_WORK_TREE yay --sync "$@"
+  env -u GIT_DIR -u GIT_WORK_TREE yay \
+    --sync \
+    --noconfirm \
+    --answerclean y \
+    --answerdiff y \
+    --answeredit y \
+    --answerupgrade y \
+    "$@"
   hash -r
 }
 
