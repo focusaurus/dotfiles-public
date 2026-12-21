@@ -1,4 +1,5 @@
 ##### git SCM #####
+export CODECOMMIT_SSH_URL="ssh://git-codecommit.us-west-2.amazonaws.com/v1/repos"
 function ensure_ssh_agent() {
   echo ensure_ssh_agent start
   if ssh-add -L | grep --quiet "no identities"; then
@@ -312,6 +313,14 @@ git-codecommit-init() {
    clone=$(aws --output json --query repositoryMetadata.cloneUrlSsh codecommit get-repository --repository-name "${name}"| tr -d '"')
    git remote add aws "${clone}"
 }
+
+git-project-clone() {
+  export AWS_PROFILE=focusaurus
+  name="$1"
+  cd ~/codecommit
+  git clone "${CODECOMMIT_SSH_URL}/${name}"
+}
+
 
 new-git-project() {
   export AWS_PROFILE=focusaurus

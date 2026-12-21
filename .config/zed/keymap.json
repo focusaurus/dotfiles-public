@@ -1,100 +1,44 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
 [
   {
-    "context": "Editor && !showing_completions",
+    "context": "Workspace",
     "bindings": {
-      "ctrl-t": "editor::ShowCompletions",
-      // "enter": "editor::Newline"
-      "shift-space e f": "editor::Format"
-    }
+      // "shift shift": "file_finder::Toggle"
+    },
   },
   {
     "context": "Editor && vim_mode == insert",
     "bindings": {
       // "j k": "vim::NormalBefore"
-      "ctrl-t": "editor::ShowCompletions"
+    },
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-p": "command_palette::Toggle"
     }
   },
   {
-    "bindings": {
-      "cmd-o": "file_finder::Toggle",
-      "shift-space b t": "editor::ToggleBookmark",
-      "shift-space b v": "editor::ViewBookmarks"
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-shift-p": "command_palette::Toggle"
     }
   },
   {
     "context": "Workspace",
     "bindings": {
-      "cmd-p": "command_palette::Toggle",
-      "ctrl+shift+tab":"pane::ActivatePreviousItem",
-      "ctrl+tab":"pane::ActivateNextItem"
+      "ctrl-o": "file_finder::Toggle"
     }
   },
   {
-    "context": "Editor && showing_completions",
-    "bindings": {
-      "tab": "editor::ConfirmCompletion",
-      "shift-enter": "editor::ConfirmCompletion",
-      "enter": "editor::Newline"
-    }
-  },
-  {
-    "context": "Pane",
-    "bindings": {
-      "shift-space w c": "workspace::CloseAllItemsAndPanes",
-      "shift-space w n": "workspace::ActivateNextWindow"
-    }
-  },
-  {
-    "bindings": {
-      "shift-space g g": "git_panel::ToggleFocus"
-    }
-  },
-  {
-    "context": "Editor && vim_mode == normal",
-    "bindings": {
-       "ctrl+c": "editor::Copy"
-    }
-  },
-  {
-    "context": "Editor && vim_mode == visual",
-    "bindings": {
-       "ctrl+c": "editor::Copy"
-    }
-  },
-  {
-    "bindings": {
-      "shift-space p c": "workspace::CopyRelativePath"
-    }
-  },
-  {
-    "bindings": {
-      // mnemonic: tab right
-      "shift-space t r": ["workspace::MoveItemToPaneInDirection", {"direction": "right"}],
-      // mnemonic: tab left
-      "shift-space t l": ["workspace::MoveItemToPaneInDirection", {"direction": "left"}]
-    }
-  },
-  {
-    "bindings": {
-      "ctrl-cmd-h": "workspace::ActivatePaneLeft",
-      "ctrl-cmd-l": "workspace::ActivatePaneRight"
-    }
-  },
-  {
-    "context": "(Editor && !edit_prediction)",
-    "bindings": {
-      "ctrl-t": "editor::ShowEditPrediction"
-    }
-  },
-  {
-    "context": "ProjectSearchBar",
-    "bindings": {
-      "cmd-shift-f": "pane::DeploySearch"
-    }
-  },
-  {
-    "bindings": {
-      "g shift-s": "project_symbols::Toggle"
+    "unbind": {
+      "ctrl-o": "workspace::OpenFiles"
     }
   }
 ]

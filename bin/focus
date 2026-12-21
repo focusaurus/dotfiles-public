@@ -147,7 +147,7 @@ focus_wayland() {
   euphonica) focus_or_launch '.app_id == "euphonica"' euphonica ;;
   freecad) focus_or_launch '.app_id == "org.freecad.FreeCAD" or .app_id == "FreeCAD"' freecad ;;
   gedit) focus_or_launch '.app_id == "org.gnome.gedit"' gedit ;;
-  ghostty) focus_or_launch '.app_id == "com.mitchellh.ghostty" and .title != "gofi"' ghostty ;;
+  terminal | ghostty) focus_or_launch '.app_id == "com.mitchellh.ghostty" and .title != "gofi"' ghostty ;;
   gofi) focus_or_launch '.title == "gofi"' ghostty --title="gofi" -e gofi ~/.config/gofi/niri.kdl ;;
   linear) focus_firefox_prefix "linear:" ;;
   musescore) focus_or_launch '.app_id == "MuseScore4"' mscore ;;
@@ -164,7 +164,7 @@ focus_wayland() {
     focus_or_launch '.app_id == "Snapmaker_Orca"' \
       /opt/snapmaker-orca-appimage/snapmaker-orca-appimage.AppImage
     ;;
-  terminal | kitty) focus_or_launch '.app_id == "kitty"' kitty ;;
+  kitty) focus_or_launch '.app_id == "kitty"' kitty ;;
   trello) focus_firefox_prefix "trello:" ;;
   vial) focus_or_launch '.app_id == "Vial"' Vial ;;
   volume) focus_or_launch '.app_id == "org.pulseaudio.pavucontrol"' pavucontrol ;;

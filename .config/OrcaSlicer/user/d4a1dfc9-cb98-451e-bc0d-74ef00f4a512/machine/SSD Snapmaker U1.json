@@ -1,0 +1,28 @@
+{
+	"from": "User",
+	"inherits": "Snapmaker U1 (0.4 nozzle)",
+	"name": "SSD Snapmaker U1",
+	"print_host": "192.168.1.227",
+	"printer_extruder_id": [
+		"1",
+		"1",
+		"2",
+		"2",
+		"3",
+		"3",
+		"4",
+		"4"
+	],
+	"printer_extruder_variant": [
+		"Direct Drive Standard",
+		"Direct Drive High Flow",
+		"Direct Drive Standard",
+		"Direct Drive High Flow",
+		"Direct Drive Standard",
+		"Direct Drive High Flow",
+		"Direct Drive Standard",
+		"Direct Drive High Flow"
+	],
+	"printer_settings_id": "SSD Snapmaker U1",
+	"version": "2.4.0.22"
+}
