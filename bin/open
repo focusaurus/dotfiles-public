@@ -15,6 +15,13 @@ IFS=$'
 
 if [[ "$(uname)" == "Darwin" ]]; then
   /usr/bin/open "$@"
+elif command -v gio >/dev/null; then
+  # xdg-open falls back to `file --mime-type` on unrecognized desktops, which
+  # misdetects zip-based formats (e.g. .FCStd → application/zip). gio uses the
+  # shared-mime-info glob database instead.
+  for arg in "$@"; do
+    gio open "${arg}"
+  done
 else
   xdg-open "$@"
 fi
