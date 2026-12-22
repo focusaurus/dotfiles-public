@@ -2,11 +2,12 @@
 inode/directory=yazi.desktop;
 x-scheme-handler/slack=Slack.desktop;
 model/stl=io.github.Snapmaker.Snapmaker_Orca.desktop;
+application/octet-stream=BambuStudio.desktop;
 
 [Default Applications]
 application/x-extension-fcstd=org.freecad.FreeCAD.desktop
 inode/directory=yazi.desktop;
-model/stl=PrusaSlicer.desktop
+model/stl=orca-slicer.desktop
 sourcegraph=cody-handler.desktop
 text/html=firefox.desktop
 x-scheme-handler/about=firefox.desktop
@@ -21,3 +22,8 @@ x-scheme-handler/slack=slack.desktop
 x-scheme-handler/kando=kando.desktop
 application/pdf=firefox.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+model/3mf=orca-slicer.desktop
+application/vnd.ms-3mfdocument=orca-slicer.desktop
+model/obj=orca-slicer.desktop
+application/prs.wavefront-obj=orca-slicer.desktop
+application/x-amf=orca-slicer.desktop
