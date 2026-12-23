@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Kitty-style "hints" for Ghostty: list the URLs in a screen dump, number them,
+# and open the one you pick. Ghostty calls this through a chained keybind that
+# runs write_screen_file:paste (see ~/.config/ghostty/config).
+set -euo pipefail
+
+file="${1:-}"
+if [[ -z "$file" || ! -r "$file" ]]; then
+  echo "usage: ghostty-url-hints <screen-file>" >&2
+  exit 1
+fi
+
+# Find URLs, drop trailing punctuation, and keep the newest (bottom of the
+# screen) first, without duplicates.
+mapfile -t urls < <(
+  grep -oE '(https?|ftp|file)://[^][:space:]<>"'"'"'`(){}|\\^]+' "$file" \
+    | sed -E 's/[.,;:!?]+$//' \
+    | tac \
+    | awk '!seen[$0]++'
+)
+
+if ((${#urls[@]} == 0)); then
+  echo "No URLs on screen."
+  exit 0
+fi
+
+for i in "${!urls[@]}"; do
+  printf '\e[1;33m%2d\e[0m  %s\n' "$((i + 1))" "${urls[$i]}"
+done
+
+# With 9 or fewer URLs, one keypress picks; otherwise type the number + Enter.
+if ((${#urls[@]} <= 9)); then
+  read -rsn1 -p "Open which? (Esc/q to cancel) " choice
+else
+  read -r -p "Open which? (blank to cancel) " choice
+fi
+echo
+
+if [[ "$choice" =~ ^[0-9]+$ ]] && ((choice >= 1 && choice <= ${#urls[@]})); then
+  url="${urls[$((choice - 1))]}"
+  echo "Opening $url"
+  xdg-open "$url" >/dev/null 2>&1 &
+  disown
+fi
