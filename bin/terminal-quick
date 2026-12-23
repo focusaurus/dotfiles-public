@@ -13,8 +13,12 @@ IFS=$'\n\t'
 # ---- End unofficial bash strict mode boilerplate
 
 cd /tmp
-nohup kitty --single-instance --start-as=maximized --title="${TITLE:-terminal-quick}:TQ" "$@" &
-# ghostty --title="${TITLE:-terminal-quick}" "$@" &
+# nohup kitty --single-instance --start-as=maximized --title="${TITLE:-terminal-quick}:TQ" "$@" &
+args=(--maximize=true --title="${TITLE:-terminal-quick}:TQ" --wait-after-command)
+if [[ $# -gt 0 ]]; then
+  args+=(-e "$@")
+fi
+nohup ghostty "${args[@]}" >/dev/null 2>&1 &
 # wezterm cli spawn --new-window -- "$@"
 # declare -a args=(--single-instance --title=HUD)
 # if [[ -n "$@" ]]; then

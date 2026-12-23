@@ -18,4 +18,4 @@ file=$(find ~/codecommit/3d-prints -type f -name '*.FCStd' | ~/bin/fuzzy-filter 
 if [[ -z "${file}" ]]; then
   exit
 fi
-~/bin/open "${file}"
+exec ~/bin/open "${file}"

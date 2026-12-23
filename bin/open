@@ -19,8 +19,21 @@ elif command -v gio >/dev/null; then
   # xdg-open falls back to `file --mime-type` on unrecognized desktops, which
   # misdetects zip-based formats (e.g. .FCStd → application/zip). gio uses the
   # shared-mime-info glob database instead.
+  #
+  # Launch in a fresh systemd scope: when run from a compositor hotkey, we're
+  # inside the launcher's transient scope, and anything left in it gets killed
+  # when that scope is torn down.
+  #
+  # Also detach from the terminal (new session, stdin from /dev/null): when a
+  # script calls this and its terminal window closes right away, the tty
+  # hangup otherwise kills the launched app before it starts (e.g. FreeCAD's
+  # --single-instance client dies before handing the file to the running one).
+  launch=(setsid gio open)
+  if command -v systemd-run >/dev/null && [[ -n "${XDG_RUNTIME_DIR:-}" ]]; then
+    launch=(systemd-run --user --scope --collect --quiet setsid gio open)
+  fi
   for arg in "$@"; do
-    gio open "${arg}"
+    "${launch[@]}" "${arg}" </dev/null
   done
 else
   xdg-open "$@"
