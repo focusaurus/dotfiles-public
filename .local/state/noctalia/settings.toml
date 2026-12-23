@@ -1,5 +1,9 @@
 config_version = 20
 
+[audio]
+enable_notification_sounds = false
+enable_screenshot_sounds = false
+
 [battery.device."/org/freedesktop/UPower/devices/battery_hidpp_battery_4"]
 warning_threshold = 10
 
