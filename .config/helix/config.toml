@@ -6,3 +6,5 @@ space = ":write"
 q = ":quit"
 Q = ":quit-all!"
 x = ":write-quit-all"
+[editor.cursor-shape]
+insert = "bar"
