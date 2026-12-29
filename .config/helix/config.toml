@@ -8,3 +8,24 @@ Q = ":quit-all!"
 x = ":write-quit-all"
 [editor.cursor-shape]
 insert = "bar"
+[editor.soft-wrap]
+enable = true
+# max-wrap = 25 # increase value to reduce forced mid-word wrapping
+# max-indent-retain = 0
+# wrap-indicator = ""  # set wrap-indicator to "" to hide it
+
+# Abbreviations: type the keys then space in insert mode.
+# "@" replays the keys that follow it as a macro.
+[keys.insert.q]
+a = { space = '@$@' }
+o = { space = '@$1' }
+t = { space = '@$2' }
+v = { space = '@"${' } # auto-pairs closes }" and leaves the cursor inside
+
+[keys.insert.q.d]
+a = { space = '@"$@"' }
+o = { space = '@"$1"' }
+t = { space = '@"$2"' }
+
+[keys.insert.q.s]
+v = { space = '@${' } # shell var, unquoted: ${} with the cursor inside
