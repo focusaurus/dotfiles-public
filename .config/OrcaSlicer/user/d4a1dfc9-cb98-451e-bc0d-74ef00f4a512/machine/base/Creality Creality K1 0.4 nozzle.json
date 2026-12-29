@@ -1,0 +1,359 @@
+{
+	"adaptive_bed_mesh_margin": "0",
+	"auxiliary_fan": "0",
+	"bbl_use_printhost": "0",
+	"bed_custom_model": "",
+	"bed_custom_texture": "",
+	"bed_exclude_area": [
+		"0x0"
+	],
+	"bed_exclude_volume_mode": "shared",
+	"bed_exclude_volumes": "",
+	"bed_mesh_max": "99999,99999",
+	"bed_mesh_min": "-99999,-99999",
+	"bed_mesh_probe_distance": "50,50",
+	"bed_temperature_formula": "by_highest_temp",
+	"before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\nG92 E0\n",
+	"belt_frame_tilt_angle": "45",
+	"belt_frame_tilt_decouple": "0",
+	"belt_printer": "0",
+	"belt_printer_infinite_y": "1",
+	"belt_slice_rotation": "x",
+	"belt_slice_rotation_angle": "45",
+	"belt_support_floor_offset": "0",
+	"best_object_pos": "0.5,0.5",
+	"build_plate_tilt_x": "0",
+	"build_plate_tilt_y": "0",
+	"change_extrusion_role_gcode": "",
+	"change_filament_gcode": "G2 Z{z_after_toolchange + 0.4} I0.86 J0.86 P1 F10000 ; spiral lift a little from second lift\nG1 X42 Y180 F30000\nG1 Z{z_after_toolchange} F600",
+	"cooling_filter_enabled": "0",
+	"cooling_tube_length": "0",
+	"cooling_tube_retraction": "0",
+	"default_bed_type": "",
+	"default_filament_profile": [
+		"Generic PLA @Creality K1-all"
+	],
+	"default_nozzle_volume_type": [
+		"Standard"
+	],
+	"default_print_profile": "0.20mm Standard @Creality K1 SE 0.4",
+	"deretract_speed_extruder_change": [
+		"0"
+	],
+	"deretraction_speed": [
+		"30"
+	],
+	"disable_m73": "0",
+	"emit_machine_limits_to_gcode": "1",
+	"enable_belt_purge_tower": "0",
+	"enable_filament_ramming": "0",
+	"enable_long_retraction_when_cut": "0",
+	"enable_power_loss_recovery": "printer_configuration",
+	"enable_pre_heating": "0",
+	"extra_loading_move": "0",
+	"extruder_bed_exclude_volumes": [
+		""
+	],
+	"extruder_clearance_dist_to_rod": "40",
+	"extruder_clearance_height_to_lid": "101",
+	"extruder_clearance_height_to_rod": "45",
+	"extruder_clearance_radius": "65",
+	"extruder_colour": [
+		"#FCE94F"
+	],
+	"extruder_max_nozzle_count": [
+		"1"
+	],
+	"extruder_offset": [
+		"0x0"
+	],
+	"extruder_printable_area": [],
+	"extruder_printable_height": [
+		"0"
+	],
+	"extruder_type": [
+		"Direct Drive"
+	],
+	"extruder_variant_list": [
+		"Direct Drive Standard"
+	],
+	"fan_direction": "undefine",
+	"fan_kickstart": "0",
+	"fan_speedup_overhangs": "1",
+	"fan_speedup_time": "0",
+	"farthest_point_timelapse": "0",
+	"file_start_gcode": "",
+	"flashforge_serial_number": "",
+	"from": "User",
+	"gcode_flavor": "klipper",
+	"gcode_remap_x": "pos_x",
+	"gcode_remap_y": "pos_y",
+	"gcode_remap_z": "pos_z",
+	"gcode_skip_config_block": "0",
+	"grab_length": [
+		"0"
+	],
+	"group_algo_with_time": "0",
+	"head_wrap_detect_zone": [],
+	"high_current_on_filament_swap": "0",
+	"host_type": "crealityprint",
+	"hotend_cooling_rate": [
+		"2"
+	],
+	"hotend_heating_rate": [
+		"2"
+	],
+	"imex_carriage_margin": "0",
+	"imex_firmware_managed_zones": "0",
+	"imex_gantry_count": "1",
+	"imex_mode_active_tools": [],
+	"imex_mode_gcodes": [],
+	"imex_mode_names": [],
+	"imex_nozzle_clearance_x": "30",
+	"imex_nozzle_clearance_y": "30",
+	"imex_tool_layout": "front-left",
+	"imex_tools_per_gantry": "2",
+	"imex_viz_theme": "standard",
+	"inherits": "",
+	"input_shaping_damp_x": "0.1",
+	"input_shaping_damp_y": "0.1",
+	"input_shaping_emit": "0",
+	"input_shaping_freq_x": "0",
+	"input_shaping_freq_y": "0",
+	"input_shaping_type": "Default",
+	"is_imex": "0",
+	"layer_change_gcode": ";AFTER_LAYER_CHANGE\n;[layer_z]",
+	"long_retractions_when_cut": [
+		"0"
+	],
+	"machine_bed_mass_Y": "0",
+	"machine_end_gcode": "END_PRINT",
+	"machine_hotend_change_time": "0",
+	"machine_load_filament_time": "119",
+	"machine_max_acceleration_e": [
+		"5000",
+		"5000"
+	],
+	"machine_max_acceleration_extruding": [
+		"20000",
+		"20000"
+	],
+	"machine_max_acceleration_retracting": [
+		"5000",
+		"5000"
+	],
+	"machine_max_acceleration_travel": [
+		"20000",
+		"20000"
+	],
+	"machine_max_acceleration_x": [
+		"20000",
+		"20000"
+	],
+	"machine_max_acceleration_y": [
+		"20000",
+		"20000"
+	],
+	"machine_max_acceleration_z": [
+		"500",
+		"500"
+	],
+	"machine_max_force_Y": "0",
+	"machine_max_jerk_e": [
+		"10",
+		"10"
+	],
+	"machine_max_jerk_x": [
+		"20",
+		"20"
+	],
+	"machine_max_jerk_y": [
+		"20",
+		"20"
+	],
+	"machine_max_jerk_z": [
+		"5",
+		"5"
+	],
+	"machine_max_junction_deviation": [
+		"0.01",
+		"0.01"
+	],
+	"machine_max_printed_mass": "0",
+	"machine_max_speed_e": [
+		"100",
+		"100"
+	],
+	"machine_max_speed_x": [
+		"800",
+		"800"
+	],
+	"machine_max_speed_y": [
+		"800",
+		"800"
+	],
+	"machine_max_speed_z": [
+		"30",
+		"30"
+	],
+	"machine_min_extruding_rate": [
+		"0",
+		"0"
+	],
+	"machine_min_travel_rate": [
+		"0",
+		"0"
+	],
+	"machine_pause_gcode": "PAUSE",
+	"machine_prepare_compensation_time": "260",
+	"machine_start_gcode": "START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]\nT[initial_no_support_extruder]\nM204 S2000\nM109 S[nozzle_temperature_initial_layer]\nG1 Z3 F600\nM83\nG92 E0\nG1 Z1 F600",
+	"machine_tool_change_time": "0",
+	"machine_unload_filament_time": "0",
+	"manual_filament_change": "0",
+	"master_extruder_id": "1",
+	"max_layer_height": [
+		"0.3"
+	],
+	"max_resonance_avoidance_speed": "120",
+	"min_layer_height": [
+		"0.08"
+	],
+	"min_resonance_avoidance_speed": "70",
+	"name": "Creality Creality K1 0.4 nozzle",
+	"nozzle_diameter": [
+		"0.4"
+	],
+	"nozzle_flush_dataset": [
+		"0"
+	],
+	"nozzle_height": "2.5",
+	"nozzle_hrc": "0",
+	"nozzle_type": [
+		"hardened_steel"
+	],
+	"nozzle_volume": [
+		"200"
+	],
+	"parallel_printheads_bed_exclude_areas": [],
+	"parallel_printheads_count": "1",
+	"parking_pos_retraction": "0",
+	"part_cooling_fan_min_pwm": "0",
+	"pellet_modded_printer": "0",
+	"physical_extruder_map": [
+		"0"
+	],
+	"preferred_orientation": "0",
+	"print_host": "",
+	"print_host_webui": "",
+	"printable_area": [
+		"0x0",
+		"220x0",
+		"220x220",
+		"0x220"
+	],
+	"printable_height": "250",
+	"printer_agent": "crealityprint",
+	"printer_extruder_id": [
+		"1"
+	],
+	"printer_extruder_variant": [
+		"Direct Drive Standard"
+	],
+	"printer_model": "Creality Creality K1",
+	"printer_notes": "",
+	"printer_plugin_config_overrides": "",
+	"printer_settings_id": "Creality Creality K1 0.4 nozzle",
+	"printer_structure": "undefine",
+	"printer_technology": "FFF",
+	"printer_variant": "0.4",
+	"printhost_apikey": "",
+	"printhost_authorization_type": "key",
+	"printhost_cafile": "",
+	"printhost_password": "",
+	"printhost_port": "",
+	"printhost_ssl_ignore_revoke": "0",
+	"printhost_user": "",
+	"printing_by_object_gcode": "",
+	"purge_in_prime_tower": "0",
+	"resonance_avoidance": "0",
+	"retract_after_wipe": [
+		"0%"
+	],
+	"retract_before_wipe": [
+		"0%"
+	],
+	"retract_length_toolchange": [
+		"0"
+	],
+	"retract_lift_above": [
+		"0"
+	],
+	"retract_lift_below": [
+		"249"
+	],
+	"retract_lift_enforce": [
+		"All Surfaces"
+	],
+	"retract_restart_extra": [
+		"0"
+	],
+	"retract_restart_extra_toolchange": [
+		"0"
+	],
+	"retract_when_changing_layer": [
+		"1"
+	],
+	"retraction_distances_when_cut": [
+		"18"
+	],
+	"retraction_length": [
+		"0.8"
+	],
+	"retraction_minimum_travel": [
+		"1"
+	],
+	"retraction_speed": [
+		"30"
+	],
+	"scan_first_layer": "0",
+	"single_extruder_multi_material": "1",
+	"support_air_filtration": "0",
+	"support_chamber_temp_control": "0",
+	"support_cooling_filter": "0",
+	"support_fast_purge_mode": "0",
+	"support_multi_bed_types": "1",
+	"support_object_skip_flush": "0",
+	"support_parallel_printheads": "0",
+	"template_custom_gcode": "",
+	"thumbnails": "96x96/PNG, 300x300/PNG",
+	"thumbnails_format": "PNG",
+	"time_cost": "0",
+	"time_lapse_gcode": "",
+	"tool_change_on_wipe_tower": "0",
+	"travel_slope": [
+		"3"
+	],
+	"upward_compatible_machine": [],
+	"use_3mf": "0",
+	"use_firmware_retraction": "0",
+	"use_relative_e_distances": "1",
+	"version": "2.3.2.90",
+	"wait_for_temp_on_wipe_tower": "0",
+	"wipe": [
+		"1"
+	],
+	"wipe_distance": [
+		"2"
+	],
+	"wipe_tower_type": "type2",
+	"wrapping_detection_gcode": "",
+	"wrapping_detection_layers": "20",
+	"wrapping_exclude_area": [],
+	"z_hop": [
+		"0.4"
+	],
+	"z_hop_types": [
+		"Slope Lift"
+	],
+	"z_offset": "0"
+}

@@ -1,0 +1,14 @@
+{
+	"from": "User",
+	"inherits": "Creality Creality K1 0.4 nozzle",
+	"name": "SSD Creality K1",
+	"print_host": "http://192.168.1.215",
+	"printer_extruder_id": [
+		"1"
+	],
+	"printer_extruder_variant": [
+		"Direct Drive Standard"
+	],
+	"printer_settings_id": "SSD Creality K1",
+	"version": "2.3.2.90"
+}
