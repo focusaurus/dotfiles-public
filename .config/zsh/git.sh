@@ -78,9 +78,6 @@ alias gorce="git push --force-with-lease"
 alias ts="tig status"
 alias gD="git branch -D"
 
-grm() {
-
-}
 _base-url() {
   # heads up. Depends on a slightly obscure utility
   # https://github.com/sgreben/url
@@ -296,22 +293,50 @@ new-git-project-droplet() {
   cd "${REPO}" || return 1
 }
 
+codecommit-clone-url-get() {
+  repo="$1"
+  aws --output json --query repositoryMetadata.cloneUrlSsh codecommit get-repository --repository-name "${name}" | tr -d '"'
+}
+
+codecommit-repo-create() {
+  export AWS_PROFILE=focusaurus
+  repo="$1"
+  # create it while handling repo existing gracefully
+  err="$(aws codecommit create-repository --repository-name "${repo}" 2>&1)"
+  if ! grep -q 'RepositoryNameExistsException' <<<"$err"; then
+    echo "Error creating repo ${repo}: ${err}"
+    return 1
+  fi
+  cd ~/codecommit || return 1
+  if [[ -d "${repo}" ]]; then
+    cd "${repo}" || return 1
+    return 0
+  fi
+  clone=$(aws --output json --query repositoryMetadata.cloneUrlSsh codecommit get-repository --repository-name "${repo}" | tr -d '"')
+  git clone "${clone}"
+  cd "${repo}" || return 1
+  return 0
+}
+
 git-codecommit-init() {
   export AWS_PROFILE=focusaurus
   name=$(basename "${PWD}")
   # check if codecommit repo already exists
   local exists=0
   if err="$(aws codecommit get-repository \
-              --repository-name "$name" 2>&1)"; then
+    --repository-name "$name" 2>&1)"; then
     exists=1
   elif grep -q 'RepositoryDoesNotExistException' <<<"$err"; then
     exists=0
   else
-    echo "ERROR $name : could not query CodeCommit:"; log "  $err"; ((errors++)); return
+    echo "ERROR $name : could not query CodeCommit:"
+    log "  $err"
+    ((errors++))
+    return
   fi
-   aws codecommit create-repository --repository-name "$name"
-   clone=$(aws --output json --query repositoryMetadata.cloneUrlSsh codecommit get-repository --repository-name "${name}"| tr -d '"')
-   git remote add aws "${clone}"
+  aws codecommit create-repository --repository-name "$name"
+  clone=$(aws --output json --query repositoryMetadata.cloneUrlSsh codecommit get-repository --repository-name "${name}" | tr -d '"')
+  git remote add aws "${clone}"
 }
 
 git-project-clone() {
@@ -321,13 +346,12 @@ git-project-clone() {
   git clone "${CODECOMMIT_SSH_URL}/${name}"
 }
 
-
 new-git-project() {
+  local repo="${1}"
   export AWS_PROFILE=focusaurus
-  aws codecommit create-repository --repository-name "${1}"
+  aws codecommit create-repository --repository-name "${repo}"
   cd ~/projects || return 1
 
-  local REPO="${1}"
   local GIT=git.peterlyons.com
   # shellcheck disable=SC2029
   # ssh "${GIT}" git init --bare --initial-branch=main "projects/${REPO}.git"
