@@ -25,7 +25,7 @@ widget_spacing = 10
 # Top: window list plugin (~/.local/share/noctalia/plugins/winlist)
 start = ["winlist"]
 center = []
-end = ["workspaces",  "tray", "mic", "volume","battery", "date", "time"]
+end = ["workspaces", "tray", "network", "mic", "volume", "battery", "date", "time"]
 
 # ==============================================================================
 # Plugins. Enabling a plugin in the GUI only writes ~/.local/state/noctalia/settings.toml,
@@ -44,6 +44,13 @@ show_labels = true
 label_source = "name"
 
 [widget.tray]
+scale = 3
+# nm-applet's tray menu breaks in Noctalia 5.6 (it renumbers items when the
+# menu opens, so clicks hit stale IDs). Use the built-in network widget instead.
+# nm-applet keeps running in the background for VPN/password prompts.
+hidden = ["nm-applet"]
+
+[widget.network]
 scale = 3
 
 [widget.battery]
