@@ -93,6 +93,12 @@ end
 local ICON_PX = 32 -- theme size to pick; the bar draws it smaller, so HiDPI stays crisp
 local iconCache = {}
 
+-- Windows whose app id matches no desktop entry: app id -> name to look up.
+-- MuseScore's AppImage reports "MuseScore4" but ships StartupWMClass=mscore4portable.
+local ICON_ALIASES = {
+  MuseScore4 = "mscore4portable",
+}
+
 -- Firefox windows used as site-specific browsers (title prefix set per
 -- window) keep their emoji instead of the generic Firefox icon.
 local SSB_PREFIXES = { "calendar:", "music:", "linear:" }
@@ -115,7 +121,7 @@ local function iconFor(appId, title)
   end
   local cached = iconCache[appId]
   if cached == nil then
-    cached = noctalia.appIconPath(appId, ICON_PX) or ""
+    cached = noctalia.appIconPath(ICON_ALIASES[appId] or appId, ICON_PX) or ""
     iconCache[appId] = cached
   end
   return cached
