@@ -1,0 +1,1811 @@
+{
+  "format": "entropy.layout",
+  "version": 7,
+  "created_by": "Entropy",
+  "created_at": "2026-12-29T09:16:33.571714-07:00",
+  "keyboard": {
+    "name": "kipra",
+    "firmware": "Vial",
+    "keyboard_id": 11121755831440690883,
+    "layout_hash": "fnv1a64:9dce2db3d8a41a6d",
+    "layers": 4,
+    "keys": 44,
+    "encoders": 0,
+    "rows": 8,
+    "cols": 6
+  },
+  "data": {
+    "source_layout": {
+      "keys": [
+        {
+          "index": 0,
+          "row": 3,
+          "col": 2,
+          "x": 3.0,
+          "y": 0.2,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "3,2"
+        },
+        {
+          "index": 1,
+          "row": 7,
+          "col": 2,
+          "x": 11.0,
+          "y": 0.2,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "7,2"
+        },
+        {
+          "index": 2,
+          "row": 7,
+          "col": 3,
+          "x": 10.0,
+          "y": 0.25000006,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "7,3"
+        },
+        {
+          "index": 3,
+          "row": 3,
+          "col": 1,
+          "x": 2.0,
+          "y": 0.35000002,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "3,1"
+        },
+        {
+          "index": 4,
+          "row": 3,
+          "col": 3,
+          "x": 4.0,
+          "y": 0.35000002,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "3,3"
+        },
+        {
+          "index": 5,
+          "row": 7,
+          "col": 1,
+          "x": 12.0,
+          "y": 0.35000002,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "7,1"
+        },
+        {
+          "index": 6,
+          "row": 3,
+          "col": 0,
+          "x": 1.0,
+          "y": 0.5,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "3,0"
+        },
+        {
+          "index": 7,
+          "row": 3,
+          "col": 4,
+          "x": 5.0,
+          "y": 0.5,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "3,4"
+        },
+        {
+          "index": 8,
+          "row": 7,
+          "col": 4,
+          "x": 9.0,
+          "y": 0.5,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "7,4"
+        },
+        {
+          "index": 9,
+          "row": 7,
+          "col": 0,
+          "x": 13.0,
+          "y": 0.5,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "7,0"
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "col": 2,
+          "x": 3.0,
+          "y": 1.2,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "2,2"
+        },
+        {
+          "index": 11,
+          "row": 6,
+          "col": 2,
+          "x": 11.0,
+          "y": 1.2,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "6,2"
+        },
+        {
+          "index": 12,
+          "row": 6,
+          "col": 3,
+          "x": 10.0,
+          "y": 1.25,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "6,3"
+        },
+        {
+          "index": 13,
+          "row": 2,
+          "col": 1,
+          "x": 2.0,
+          "y": 1.35,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "2,1"
+        },
+        {
+          "index": 14,
+          "row": 2,
+          "col": 3,
+          "x": 4.0,
+          "y": 1.35,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "2,3"
+        },
+        {
+          "index": 15,
+          "row": 6,
+          "col": 1,
+          "x": 12.0,
+          "y": 1.35,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "6,1"
+        },
+        {
+          "index": 16,
+          "row": 2,
+          "col": 0,
+          "x": 1.0,
+          "y": 1.4999999,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "2,0"
+        },
+        {
+          "index": 17,
+          "row": 2,
+          "col": 4,
+          "x": 5.0,
+          "y": 1.4999999,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "2,4"
+        },
+        {
+          "index": 18,
+          "row": 6,
+          "col": 4,
+          "x": 9.0,
+          "y": 1.4999999,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "6,4"
+        },
+        {
+          "index": 19,
+          "row": 6,
+          "col": 0,
+          "x": 13.0,
+          "y": 1.4999999,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "6,0"
+        },
+        {
+          "index": 20,
+          "row": 1,
+          "col": 2,
+          "x": 3.0,
+          "y": 2.2,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "1,2"
+        },
+        {
+          "index": 21,
+          "row": 5,
+          "col": 2,
+          "x": 11.0,
+          "y": 2.2,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "5,2"
+        },
+        {
+          "index": 22,
+          "row": 1,
+          "col": 1,
+          "x": 2.0,
+          "y": 2.35,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "1,1"
+        },
+        {
+          "index": 23,
+          "row": 1,
+          "col": 3,
+          "x": 4.0,
+          "y": 2.35,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "1,3"
+        },
+        {
+          "index": 24,
+          "row": 5,
+          "col": 3,
+          "x": 10.0,
+          "y": 2.35,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "5,3"
+        },
+        {
+          "index": 25,
+          "row": 5,
+          "col": 1,
+          "x": 12.0,
+          "y": 2.35,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "5,1"
+        },
+        {
+          "index": 26,
+          "row": 1,
+          "col": 0,
+          "x": 1.0,
+          "y": 2.5,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "1,0"
+        },
+        {
+          "index": 27,
+          "row": 1,
+          "col": 4,
+          "x": 5.0,
+          "y": 2.5,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "1,4"
+        },
+        {
+          "index": 28,
+          "row": 5,
+          "col": 4,
+          "x": 9.0,
+          "y": 2.5,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "5,4"
+        },
+        {
+          "index": 29,
+          "row": 5,
+          "col": 0,
+          "x": 13.0,
+          "y": 2.5,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "5,0"
+        },
+        {
+          "index": 30,
+          "row": 0,
+          "col": 2,
+          "x": 3.0,
+          "y": 3.2,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "0,2"
+        },
+        {
+          "index": 31,
+          "row": 4,
+          "col": 2,
+          "x": 11.0,
+          "y": 3.2,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "4,2"
+        },
+        {
+          "index": 32,
+          "row": 0,
+          "col": 1,
+          "x": 2.0,
+          "y": 3.35,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "0,1"
+        },
+        {
+          "index": 33,
+          "row": 0,
+          "col": 3,
+          "x": 4.0,
+          "y": 3.35,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "0,3"
+        },
+        {
+          "index": 34,
+          "row": 4,
+          "col": 3,
+          "x": 10.0,
+          "y": 3.35,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "4,3"
+        },
+        {
+          "index": 35,
+          "row": 4,
+          "col": 1,
+          "x": 12.0,
+          "y": 3.35,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "4,1"
+        },
+        {
+          "index": 36,
+          "row": 0,
+          "col": 0,
+          "x": 1.0,
+          "y": 3.5,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "0,0"
+        },
+        {
+          "index": 37,
+          "row": 4,
+          "col": 0,
+          "x": 13.0,
+          "y": 3.5,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 0.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "4,0"
+        },
+        {
+          "index": 38,
+          "row": 1,
+          "col": 5,
+          "x": 6.0,
+          "y": 2.6,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 20.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "1,5"
+        },
+        {
+          "index": 39,
+          "row": 2,
+          "col": 5,
+          "x": 7.5,
+          "y": 1.3499999,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 30.0,
+          "rotation_x": 0.0,
+          "rotation_y": 0.0,
+          "label": "2,5"
+        },
+        {
+          "index": 40,
+          "row": 3,
+          "col": 5,
+          "x": 7.0,
+          "y": 4.0,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": 40.0,
+          "rotation_x": 5.0,
+          "rotation_y": 4.5,
+          "label": "3,5"
+        },
+        {
+          "index": 41,
+          "row": 7,
+          "col": 5,
+          "x": 7.2,
+          "y": 4.0,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": -40.0,
+          "rotation_x": 10.0,
+          "rotation_y": 4.5,
+          "label": "7,5"
+        },
+        {
+          "index": 42,
+          "row": 6,
+          "col": 5,
+          "x": 4.7,
+          "y": 8.6,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": -30.0,
+          "rotation_x": 0.25,
+          "rotation_y": 0.0,
+          "label": "6,5"
+        },
+        {
+          "index": 43,
+          "row": 5,
+          "col": 5,
+          "x": 7.2,
+          "y": 7.6000004,
+          "w": 1.0,
+          "h": 1.0,
+          "rotation": -20.0,
+          "rotation_x": 0.25,
+          "rotation_y": 0.0,
+          "label": "5,5"
+        }
+      ],
+      "encoders": [],
+      "custom_keycodes": []
+    },
+    "keymap": [
+      [
+        55,
+        6,
+        10,
+        54,
+        19,
+        21,
+        52,
+        28,
+        9,
+        15,
+        8,
+        23,
+        11,
+        18,
+        24,
+        17,
+        4,
+        12,
+        7,
+        22,
+        13,
+        26,
+        20,
+        14,
+        16,
+        25,
+        51,
+        27,
+        5,
+        29,
+        227,
+        231,
+        225,
+        224,
+        228,
+        229,
+        226,
+        226,
+        16938,
+        21121,
+        21154,
+        17192,
+        16940,
+        8515
+      ],
+      [
+        47,
+        549,
+        548,
+        45,
+        48,
+        561,
+        557,
+        567,
+        558,
+        565,
+        550,
+        546,
+        545,
+        564,
+        551,
+        547,
+        52,
+        40,
+        46,
+        56,
+        559,
+        543,
+        53,
+        560,
+        542,
+        544,
+        563,
+        566,
+        49,
+        568,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        44,
+        22280,
+        22279,
+        42,
+        76,
+        22281,
+        555,
+        75,
+        56,
+        557,
+        82,
+        22277,
+        22276,
+        80,
+        79,
+        22278,
+        22272,
+        40,
+        55,
+        39,
+        81,
+        22274,
+        74,
+        77,
+        22273,
+        22275,
+        1,
+        78,
+        563,
+        45,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        82,
+        1,
+        1,
+        81,
+        79,
+        1,
+        80,
+        787,
+        1,
+        1,
+        2642,
+        1,
+        1,
+        2641,
+        2639,
+        1,
+        2640,
+        40,
+        1,
+        1,
+        2386,
+        1,
+        2385,
+        2383,
+        1,
+        1,
+        2384,
+        2323,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "encoder_keymap": [],
+    "encoder_visibility": [],
+    "layout_element_visibility": {
+      "hidden_keys": [],
+      "hidden_encoders": []
+    },
+    "layout_options": null,
+    "layer_names": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "text_expander": {
+      "enabled": false,
+      "app_blacklist": "",
+      "rule_files": [],
+      "primary_rules": [],
+      "extra_files": []
+    },
+    "macros": {
+      "bytecode_base64": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "names": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "combos": {
+      "entries": [
+        {
+          "keys": [
+            8,
+            24,
+            0,
+            0
+          ],
+          "output": 41
+        },
+        {
+          "keys": [
+            24,
+            11,
+            0,
+            0
+          ],
+          "output": 68
+        },
+        {
+          "keys": [
+            10,
+            6,
+            0,
+            0
+          ],
+          "output": 69
+        },
+        {
+          "keys": [
+            16,
+            26,
+            0,
+            0
+          ],
+          "output": 21027
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        },
+        {
+          "keys": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 0
+        }
+      ],
+      "names": [],
+      "colors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "term": 50
+    },
+    "tap_dance": {
+      "entries": [
+        {
+          "on_tap": 43,
+          "on_hold": 555,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 30,
+          "on_hold": 58,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 31,
+          "on_hold": 59,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 32,
+          "on_hold": 60,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 33,
+          "on_hold": 61,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 34,
+          "on_hold": 62,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 35,
+          "on_hold": 63,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 36,
+          "on_hold": 64,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 37,
+          "on_hold": 65,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 38,
+          "on_hold": 66,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        },
+        {
+          "on_tap": 0,
+          "on_hold": 0,
+          "on_double_tap": 0,
+          "on_tap_hold": 0,
+          "tapping_term": 200
+        }
+      ],
+      "names": []
+    },
+    "key_overrides": {
+      "entries": [
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        },
+        {
+          "trigger": 0,
+          "replacement": 0,
+          "layers": 65535,
+          "trigger_mods": 0,
+          "negative_mod_mask": 0,
+          "suppressed_mods": 0,
+          "options": 7
+        }
+      ],
+      "names": []
+    },
+    "alt_repeat": {
+      "entries": [],
+      "names": []
+    },
+    "portable_settings": [
+      {
+        "id": "grave_escape",
+        "qsid": 1,
+        "width": "u8",
+        "value": 0
+      },
+      {
+        "id": "auto_shift_flags",
+        "qsid": 3,
+        "width": "u8",
+        "value": 0
+      },
+      {
+        "id": "auto_shift_timeout",
+        "qsid": 4,
+        "width": "u16",
+        "value": 175
+      },
+      {
+        "id": "one_shot_tap_toggle",
+        "qsid": 5,
+        "width": "u8",
+        "value": 10
+      },
+      {
+        "id": "one_shot_timeout",
+        "qsid": 6,
+        "width": "u16",
+        "value": 5000
+      },
+      {
+        "id": "tapping_term",
+        "qsid": 7,
+        "width": "u16",
+        "value": 200
+      },
+      {
+        "id": "mouse_keys_delay",
+        "qsid": 9,
+        "width": "u8",
+        "value": 10
+      },
+      {
+        "id": "mouse_keys_interval",
+        "qsid": 10,
+        "width": "u8",
+        "value": 20
+      },
+      {
+        "id": "mouse_keys_move_delta",
+        "qsid": 11,
+        "width": "u8",
+        "value": 8
+      },
+      {
+        "id": "mouse_keys_max_speed",
+        "qsid": 12,
+        "width": "u8",
+        "value": 10
+      },
+      {
+        "id": "mouse_keys_time_to_max",
+        "qsid": 13,
+        "width": "u8",
+        "value": 30
+      },
+      {
+        "id": "mouse_keys_wheel_delay",
+        "qsid": 14,
+        "width": "u8",
+        "value": 10
+      },
+      {
+        "id": "mouse_keys_wheel_interval",
+        "qsid": 15,
+        "width": "u8",
+        "value": 80
+      },
+      {
+        "id": "mouse_keys_wheel_max_speed",
+        "qsid": 16,
+        "width": "u8",
+        "value": 8
+      },
+      {
+        "id": "mouse_keys_wheel_time_to_max",
+        "qsid": 17,
+        "width": "u8",
+        "value": 40
+      },
+      {
+        "id": "tap_code_delay",
+        "qsid": 18,
+        "width": "u16",
+        "value": 10
+      },
+      {
+        "id": "tap_hold_caps_delay",
+        "qsid": 19,
+        "width": "u16",
+        "value": 80
+      },
+      {
+        "id": "tapping_toggle",
+        "qsid": 20,
+        "width": "u8",
+        "value": 5
+      },
+      {
+        "id": "magic",
+        "qsid": 21,
+        "width": "u16",
+        "value": 128
+      }
+    ]
+  }
+}

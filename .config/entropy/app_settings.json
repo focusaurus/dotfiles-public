@@ -8,7 +8,7 @@
   "application_layout_bindings": {},
   "last_application_layout_device_name": null,
   "minimize_to_tray_on_close": false,
-  "close_to_tray_behavior": "ask",
+  "close_to_tray_behavior": "close",
   "launch_at_startup": false,
   "launch_minimized": false,
   "preferred_startup_device": null,
