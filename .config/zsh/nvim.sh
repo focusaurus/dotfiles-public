@@ -4,7 +4,8 @@ lv() {
   NVIM_APPNAME=lazyvim nvim -p "$@"
 }
 alias paste-to-vim="te-clipboard"
-alias v="nvim -p"
+# alias v="nvim -p"
+alias v="helix" # Force myself to get more comfortable in helix
 #Note to self, use sudoedit to edit files with my nvim config as root
 
 alias nvim-plugin-update="nvim -c PackerSync"

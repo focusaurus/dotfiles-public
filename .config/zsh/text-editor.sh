@@ -21,12 +21,31 @@ te-clipboard() {
 }
 
 te-daily() {
-  local exo="${HOME}/projects/exocortex/personal"
+  local exo="${HOME}/exocortex/personal"
   "${EDITOR}" "${exo}/$("${exo}/bin/file-name-for" 0)"
 }
 
 if ~/bin/have-exe nvim; then
+  alias nvim-unplugged="nvim -u ~/.config/nvim/unplugged-init.lua -p"
+  alias vu=nvim-unplugged
+  lv() {
+    NVIM_APPNAME=lazyvim -p "$@"
+  }
+  alias paste-to-vim="te-clipboard"
+  # alias v="nvim -p"
+  #Note to self, use sudoedit to edit files with my nvim config as root
+
+  alias nvim-plugin-update="nvim -c PackerSync"
+  alias nvim-plugin-install="nvim -c PackerInstall"
+  te-vimrc() {
+    (
+      cd ~/.config/nvim || exit
+      ~/bin/text-editor ./*init.lua lua/*/*.lue lua/*.lua
+    )
+  }
   export EDITOR="${HOME}/bin/text-editor"
+elif ~/bin/have-exe helix; then
+  alias v="helix" # Force myself to get more comfortable in helix
 elif ~/bin/have-exe vim; then
   alias v="vim"
   export EDITOR="vim"
